@@ -79,14 +79,15 @@ body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; font
 .cell-date { color: var(--meta); font-size: clamp(11px, .78vw, 14px); line-height: 1.35; padding: 2px 0 5px; }
 .cell-thumb { width: 100%; }
 .cell-thumb img { display: block; width: 100%; height: auto; }
+.cell-thumb .gallery-video { display: block; width: 100%; height: auto; }
 /* gallery-image-hover: keep the current image bright, within its own open folder. */
 @media (hover: hover) and (pointer: fine) {
-  .project-section[open] .media-grid:has(.cell-thumb img:hover) .cell-thumb img:not(:hover) {
+  .project-section[open] .media-grid:has(.cell-thumb :is(img, video):hover) .cell-thumb :is(img, video):not(:hover) {
     filter: brightness(.46);
   }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .project-section[open] .media-grid .cell-thumb img { transition: filter .2s ease-out; }
+  .project-section[open] .media-grid .cell-thumb :is(img, video) { transition: filter .2s ease-out; }
 }
 .project-motion { margin-top: 14px; }
 .project-motion > summary { cursor: pointer; color: var(--ink); width: fit-content; min-height: 36px; padding-block: 7px; }
@@ -170,3 +171,11 @@ body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; font
 .quantum-project-description { margin: 0 0 .7em; max-width: 46ch; color: var(--meta); font-size: clamp(13px, 1.2vw, 20px); }
 :root:not(.motion-enabled) .quantum-track .marquee-cycle { gap: clamp(7px, 1.6vw, 24px); }
 :root:not(.motion-enabled) .quantum-track { font-size: clamp(17px, 4.65vw, 70px); }
+
+@media (width > 560px) {
+  .media-grid.is-packed { grid-auto-rows: 1px; grid-auto-flow: row dense; row-gap: 0; }
+  .media-grid.is-packed > .media-cell {
+    grid-row-end: span var(--gallery-rows, 1);
+    padding-block-end: var(--gap);
+  }
+}

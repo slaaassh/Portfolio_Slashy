@@ -93,6 +93,61 @@
     el.addEventListener('click',e=>{if(item.suppress){e.preventDefault(); e.stopPropagation(); item.suppress=false;}},true);
   }
   requestAnimationFrame(animate);
+  // Shorter cards free up the area underneath without cropping the next row.
+  if ('ResizeObserver' in window) {
+    document.querySelectorAll('[data-pack-gallery]').forEach(grid => {
+      const cells = [...grid.children];
+      grid.classList.add('is-packed');
+      const measure = new ResizeObserver(entries => {
+        for (const { target } of entries) {
+          const height = target.getBoundingClientRect().height;
+          if (!height) continue;
+          const rows = String(Math.ceil(height));
+          if (target.style.getPropertyValue('--gallery-rows') !== rows) {
+            target.style.setProperty('--gallery-rows', rows);
+          }
+        }
+      });
+      cells.forEach(cell => measure.observe(cell, { box: 'border-box' }));
+    });
+  }
+
+  const inlineVideos = [...document.querySelectorAll('.gallery-video[data-src]')];
+  inlineVideos.forEach(video => {
+    const folder = video.closest('.project-section');
+    let inView = false;
+    let resume = true;
+    function update() {
+      if (!inView || !folder.open || document.hidden) {
+        if (!video.paused) { resume = true; video.pause(); }
+        return;
+      }
+      if (!video.getAttribute('src')) video.src = video.dataset.src;
+      if (resume && motionEnabled && video.paused) {
+        video.play().catch(() => { /* Keep native controls if autoplay is blocked. */ });
+      }
+    }
+    video.addEventListener('pause', () => {
+      if (inView && folder.open && !document.hidden && motionEnabled) resume = false;
+    });
+    video.addEventListener('play', () => { resume = true; });
+    folder.addEventListener('toggle', update);
+    document.addEventListener('visibilitychange', update);
+    reduce.addEventListener('change', () => {
+      if (!motionEnabled && !video.paused) video.pause();
+      else update();
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting;
+        update();
+      }, { threshold: 0.1 }).observe(video);
+    } else {
+      inView = true;
+      update();
+    }
+  });
+
   document.querySelectorAll('.project-motion').forEach(panel => {
     const stage = panel.querySelector('.motion-stage');
     let video;
