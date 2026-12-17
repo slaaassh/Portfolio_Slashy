@@ -103,12 +103,15 @@ body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; font
   .media-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
 }
 @media (max-width: 560px) {
-  :root { --cover: clamp(86px, 27vw, 140px); --cover-h: clamp(61px, 18vw, 95px); --marquee: clamp(42px, 13.3vw, 74px); --ui-size: 11px; }
-  .description { padding-block: 37px 13px; max-width: 34ch; }
+  :root { --cover: clamp(86px, 23vw, 125px); --cover-h: clamp(43px, 12.7vw, 72px); --marquee: clamp(42px, 13.3vw, 74px); --meta-row: 17px; --ui-size: 11px; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  .description { padding-block: 37px 10px; max-width: 34ch; }
+  .project-section { margin-bottom: 1px; }
+  .project-section[open]:not(#quantum-type) { --cover-h: clamp(72px, 16vw, 95px); }
+  .project-section[open] .marquee-overlay { align-items: center; }
   .meta-left, .meta-right { gap: 4px; }
   .thumb-date { white-space: nowrap; }
   .toggle-btn { width: 22px; margin-right: 0; }
-  .marquee-overlay { align-items: flex-start; }
   .overlay-desc { width: 98%; font-size: clamp(12px, 3.2vw, 16px); }
   .media-grid { grid-template-columns: minmax(0,1fr); }
 }
