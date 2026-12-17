@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Matteo Batocchi — graphic design, art direction and education.">
   <title>Portfolio Slash</title>
+  <script>
+    try {
+      const theme = localStorage.getItem('portfolio-theme');
+      if (theme === 'grey' || theme === 'dark') document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
   <link rel="stylesheet" href="./style.css">
   <script defer src="./portfolio.js"></script>
 </head>
@@ -12,7 +18,7 @@
   <header class="top-nav"><div class="nav-row">
     <span class="nav-text nav-logo">Matteo Batocchi</span>
     <span class="nav-text" id="romaTime"></span>
-    <span class="nav-text voyager-pos"><button type="button" class="motion-toggle" id="motionToggle" aria-pressed="false">Motion</button><a class="voyager-readout" href="https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/" title="Voyager 2: estimated geocentric RA, DEC and distance from NASA/JPL Horizons" target="_blank" rel="noopener noreferrer"><span class="voyager-code">VGR2</span><span id="voyagerCoordinates" class="voyager-coordinates"></span></a></span>
+    <span class="nav-text voyager-pos"><span class="theme-switch" role="radiogroup" aria-label="Color theme"><label class="theme-option" title="White"><input class="sr-only" type="radio" name="theme" value="light" aria-label="White" checked><span class="theme-swatch" aria-hidden="true"></span></label><label class="theme-option" title="Grey"><input class="sr-only" type="radio" name="theme" value="grey" aria-label="Grey"><span class="theme-swatch" aria-hidden="true"></span></label><label class="theme-option" title="Black"><input class="sr-only" type="radio" name="theme" value="dark" aria-label="Black"><span class="theme-swatch" aria-hidden="true"></span></label></span><a class="voyager-readout" href="https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/" title="Voyager 2: estimated geocentric RA, DEC and distance from NASA/JPL Horizons" target="_blank" rel="noopener noreferrer"><span class="voyager-code">VGR2</span><span id="voyagerCoordinates" class="voyager-coordinates"></span></a></span>
   </div></header>
   <main class="content">
     <h1 class="sr-only">Matteo Batocchi — selected work</h1>

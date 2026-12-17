@@ -5,18 +5,25 @@
   tick();
   setInterval(tick, 15000);
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const motionButton = document.getElementById('motionToggle');
+  const root = document.documentElement;
+  const themeSwitch = document.querySelector('.theme-switch');
+  const currentTheme = root.dataset.theme || 'light';
+  const selectedTheme = themeSwitch.querySelector('input[value="' + currentTheme + '"]');
+  if (selectedTheme) selectedTheme.checked = true;
+  themeSwitch.addEventListener('change', ({target}) => {
+    if (!target.matches('input[name="theme"]')) return;
+    if (target.value === 'light') delete root.dataset.theme;
+    else root.dataset.theme = target.value;
+    try { localStorage.setItem('portfolio-theme', target.value); } catch {}
+  });
   const localPreview = ['localhost', '127.0.0.1'].includes(location.hostname) || location.protocol === 'file:';
-  let motionOverride = localPreview ? true : null;
+
   let motionEnabled = false;
   function refreshMotion() {
-    motionEnabled = motionOverride ?? !reduce.matches;
+    motionEnabled = localPreview || !reduce.matches;
     document.documentElement.classList.toggle('motion-enabled', motionEnabled);
-    motionButton.setAttribute('aria-pressed', String(motionEnabled));
-    motionButton.title = motionEnabled ? 'Pause scrolling titles' : 'Play scrolling titles';
   }
   refreshMotion();
-  motionButton.addEventListener('click', () => { motionOverride = !motionEnabled; refreshMotion(); });
   reduce.addEventListener('change', refreshMotion);
   const tracks = Array.from(document.querySelectorAll('.marquee-track'), el => ({el,offset:0,loop:0,drag:null,suppress:false,visible:true}));
   function measure(item) {
