@@ -136,11 +136,11 @@ body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; font
 .voyager-code { font-size: clamp(10px, .8vw, 13px); }
 .voyager-coordinates { display: flex; gap: .42em; font-size: clamp(9px, .72vw, 12px); letter-spacing: -.025em; color: var(--meta); }
 .voyager-coordinates > span + span::before { content: '·'; margin-inline-end: .42em; }
-@media (max-width: 500px) {
-  .site-footer { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(max-content, 2fr); }
-  .voyager-readout { align-items: center; }
-  .voyager-coordinates { flex-wrap: wrap; justify-content: flex-end; gap: 0 .4em; width: 120px; }
-  .voyager-coordinates > span:last-child::before { content: none; }
+@media (max-width: 560px) {
+  .site-footer { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .site-footer .footer-telemetry { display: none; }
+  .site-footer .footer-link:nth-child(2) { justify-self: center; }
+  .site-footer .footer-link:nth-child(3) { justify-self: end; }
 }
 
 .cv-download { align-self: center; display: inline-flex; gap: .3em; padding: 3px 7px; border-radius: 999px; border: 1px solid #222; background: #fff; color: #141414; text-decoration: none; line-height: 1; }
