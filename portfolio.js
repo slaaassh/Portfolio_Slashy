@@ -16,11 +16,11 @@
     else root.dataset.theme = target.value;
     try { localStorage.setItem('portfolio-theme', target.value); } catch {}
   });
-  const localPreview = ['localhost', '127.0.0.1'].includes(location.hostname) || location.protocol === 'file:';
+  const projectPreview = ['localhost', '127.0.0.1', 'dev.matteobatocchi.it'].includes(location.hostname) || location.protocol === 'file:';
 
   let motionEnabled = false;
   function refreshMotion() {
-    motionEnabled = localPreview || !reduce.matches;
+    motionEnabled = projectPreview || !reduce.matches;
     document.documentElement.classList.toggle('motion-enabled', motionEnabled);
   }
   refreshMotion();
@@ -94,16 +94,40 @@
   }
   requestAnimationFrame(animate);
   document.querySelectorAll('.project-motion').forEach(panel => {
-    panel.addEventListener('toggle', () => {
-      const stage=panel.querySelector('.motion-stage');
-      let video=stage.querySelector('video');
-      if(!panel.open){video?.pause(); return;}
-      if(video) return;
-      video=document.createElement('video'); video.controls=true; video.playsInline=true; video.preload='metadata';
-      video.poster=stage.dataset.poster; video.src=stage.dataset.video;
-      stage.appendChild(video);
+    const stage = panel.querySelector('.motion-stage');
+    let video;
+    function loadVideo() {
+      if (video) return video;
+      video = document.createElement('video');
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = 'metadata';
+      video.poster = stage.dataset.poster;
+      video.addEventListener('error', () => {
+        if (stage.querySelector('.motion-fallback')) return;
+        const link = document.createElement('a');
+        link.className = 'motion-fallback';
+        link.href = stage.dataset.video;
+        link.textContent = 'Open MP4 directly';
+        stage.append(link);
+      });
+      video.src = stage.dataset.video;
+      stage.append(video);
+      return video;
+    }
+    panel.querySelector('summary').addEventListener('click', event => {
+      if (panel.open || event.defaultPrevented) return;
+      event.preventDefault();
+      panel.open = true;
+      loadVideo().play().catch(() => { /* Keep native controls if playback is blocked. */ });
     });
-    panel.closest('.project-section').addEventListener('toggle',e=>{if(!e.currentTarget.open) panel.querySelector('video')?.pause();});
+    panel.addEventListener('toggle', () => {
+      if (panel.open) loadVideo();
+      else video?.pause();
+    });
+    panel.closest('.project-section').addEventListener('toggle', event => {
+      if (!event.currentTarget.open) video?.pause();
+    });
   });
 })();
 
