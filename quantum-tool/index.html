@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Quantum Glyph — Swarm Wave</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="./p5.min.js"></script>
+</head>
+<body><a class="back-to-project" href="../index.html#quantum-type">← Quantum Type / Portfolio</a>
+  <div id="canvasWrap"></div>
+
+  <aside class="panel">
+    <div class="head">
+      <h1>Quantum Glyph</h1>
+      <p>
+        Nuvola “stormo”: movimento ondulatorio + flocking locale.
+        Ora puoi aggiungere <b>Pins</b> (attrazione/repulsione) dentro la glyph box.
+      </p>
+    </div>
+
+    <div class="group">
+      <label>Tool <span id="vTool" class="val"></span></label>
+      <select id="toolSelect">
+        <option value="walls" selected>Walls</option>
+        <option value="pins">Pins</option>
+      </select>
+      <small>Walls = disegna barriere. Pins = aggiungi/sposta/cancella punti forza.</small>
+    </div>
+
+    <div class="group">
+      <label>Point Size <span id="vPointSize" class="val"></span></label>
+      <input id="pointSize" type="range" min="1" max="10" step="1" value="2" />
+    </div>
+
+    <div class="group">
+      <label>Particles <span id="vCount" class="val"></span></label>
+      <input id="count" type="range" min="1500" max="16000" step="500" value="5000" />
+    </div>
+
+    <div class="group">
+      <label>Glyph Box Width <span id="vBoxW" class="val"></span></label>
+      <input id="boxW" type="range" min="160" max="1100" step="10" value="520" />
+    </div>
+
+    <div class="group">
+      <label>Glyph Box Height <span id="vBoxH" class="val"></span></label>
+      <input id="boxH" type="range" min="160" max="1100" step="10" value="620" />
+    </div>
+
+    <div class="group">
+      <label>Wall Thickness <span id="vWall" class="val"></span></label>
+      <input id="wallThick" type="range" min="2" max="40" step="1" value="14" />
+    </div>
+
+    <div class="group">
+      <label>Wave <span id="vWave" class="val"></span></label>
+      <input id="wave" type="range" min="0" max="3" step="0.05" value="1.2" />
+      <small>Vento ondulatorio (più alto = più onde)</small>
+    </div>
+
+    <hr class="sep" />
+
+    <div class="head2">
+      <h2>Pins (attrazione/repulsione)</h2>
+      <p class="mini">
+        In modalità <b>Pins</b>: click per aggiungere, drag per spostare, <b>ALT+click</b> per cancellare.
+      </p>
+    </div>
+
+    <div class="group">
+      <label>Pins Count <span id="vPinsCount" class="val"></span></label>
+      <input id="pinsCount" type="range" min="0" max="20" step="1" value="4" />
+      <small>Numero di pins nel box (se aumenti, ne crea di nuovi random nel box)</small>
+    </div>
+
+    <div class="group">
+      <label>Pin Force <span id="vPinForce" class="val"></span></label>
+      <input id="pinForce" type="range" min="-6" max="6" step="0.1" value="2.0" />
+      <small>Negativo = respinge, positivo = attrae</small>
+    </div>
+
+    <div class="group">
+      <label>Pin Range <span id="vPinRange" class="val"></span></label>
+      <input id="pinRange" type="range" min="20" max="260" step="5" value="120" />
+      <small>Raggio di influenza (in px) dentro il box</small>
+    </div>
+
+    <div class="row">
+      <button id="clearPinsBtn">Pulisci pins</button>
+      <button id="randomPinsBtn">Random pins</button>
+    </div>
+
+    <div class="row">
+      <button id="resetBtn">Reset campo</button>
+      <button id="clearWallsBtn">Pulisci muri</button>
+    </div>
+
+    <div class="row">
+      <button id="freezeBtn">Congela</button>
+      <button id="unfreezeBtn">Sblocca</button>
+    </div>
+
+    <div class="row">
+      <button id="exportBtn">Export SVG</button>
+    </div>
+
+    <div class="foot">
+      <div><b>Walls:</b> click+drag per muri.</div>
+      <div><b>Pins:</b> click add • drag move • ALT+click delete.</div>
+    </div>
+  </aside>
+
+  <script src="sketch.js"></script>
+</body>
+</html>

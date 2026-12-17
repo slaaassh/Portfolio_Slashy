@@ -32,10 +32,10 @@
 html { background: var(--bg); color: var(--ink); }
 body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; font: 400 14px/1.35 var(--font); }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
-.top-nav { position: fixed; inset: 0 0 auto; z-index: 4; color: white; mix-blend-mode: difference; }
+.top-nav { position: fixed; inset: 0 0 auto; z-index: 4; color: var(--ink); background: var(--bg); }
 .nav-row { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: baseline; gap: 8px; width: 100%; padding: 8px var(--gutter); font-size: clamp(11px, .75vw, 14px); }
-.nav-logo, #romaTime, .voyager-pos { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.voyager-pos { text-align: right; display: flex; justify-content: flex-end; align-items: baseline; gap: clamp(5px, .7vw, 11px); }
+.nav-logo, #romaTime, .nav-actions { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.nav-actions { text-align: right; display: flex; justify-content: flex-end; align-items: baseline; gap: clamp(5px, .7vw, 11px); }
 /* Three compact positions in one rounded switch. */
 .theme-switch { display: inline-flex; align-items: center; flex: none; gap: 1px; border: 1px solid currentColor; border-radius: 999px; padding: 1px; height: 22px; margin-block: -3px; align-self: center; }
 .theme-option { display: grid; place-items: center; position: relative; width: clamp(17px, 1.55vw, 23px); height: 18px; border-radius: 999px; cursor: pointer; }
@@ -46,13 +46,13 @@ body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; font
 .theme-option input:checked + .theme-swatch { box-shadow: inset 0 0 0 1px currentColor; }
 .theme-option input:focus-visible + .theme-swatch { outline: 1px dashed currentColor; outline-offset: 2px; }
 .content, .site-footer { width: 100%; padding-inline: var(--gutter); }
-.description { max-width: 33em; margin: 0; padding-block: clamp(54px, 7vh, 105px) clamp(32px, 7vh, 106px); font-size: clamp(17px, 1.6vw, 29px); line-height: 1.13; letter-spacing: -.035em; color: var(--meta); }
-.project-section { margin: 0 0 var(--gap); }
+.description { max-width: 33em; margin: 0; padding-block: clamp(38px, 5vh, 66px) clamp(15px, 3.4vh, 44px); font-size: clamp(17px, 1.6vw, 29px); line-height: 1.13; letter-spacing: -.035em; color: var(--meta); }
+.project-section { margin: 0 0 clamp(2px, .34vw, 6px); }
 .section-row { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr) var(--cover); gap: var(--gap); cursor: pointer; }
 .section-row::-webkit-details-marker { display:none; }
 .section-row:focus-visible, .project-motion > summary:focus-visible, .footer-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .section-left, .project-thumb-col { display: grid; grid-template-rows: auto var(--cover-h); min-width: 0; }
-.meta-left, .meta-right { display: flex; align-items: center; justify-content: space-between; gap: var(--gap); min-height: 37px; }
+.meta-left, .meta-right { display: flex; align-items: center; justify-content: space-between; gap: var(--gap); min-height: 28px; }
 .thumb-work, .thumb-studio, .thumb-date { font-size: var(--label); color: var(--meta); line-height: 1.1; }
 .thumb-studio { text-align: right; }
 .thumb-date { white-space: nowrap; }
@@ -81,7 +81,15 @@ body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; font
 .project-motion > summary span { color: var(--meta); margin-inline-start: .55em; }
 .motion-stage { width: min(100%, 840px); }
 .motion-stage video { width: auto; max-width: 100%; height: auto; max-height: 78svh; display: block; }
-.site-footer { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: var(--gap); padding-block: clamp(24px, 5vw, 72px) 10px; }
+.site-footer {
+  position: fixed; inset: auto 0 0; z-index: 4; display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(max-content, 2fr);
+  align-items: center; gap: clamp(5px, .7vw, 12px);
+  padding-block: 6px calc(6px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  background: var(--bg); color: var(--ink);
+}
+.content { padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px)); }
 .footer-link { color: var(--ink); text-decoration: none; font-size: clamp(12px, .9vw, 16px); }
 .footer-link:hover { opacity: .6; }
 @media (min-width: 1600px) {
@@ -94,8 +102,8 @@ body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; font
 @media (max-width: 560px) {
   :root { --cover: clamp(86px, 27vw, 140px); --cover-h: clamp(73px, 23vw, 109px); --marquee: clamp(42px, 13.3vw, 74px); --label: clamp(10px, 2.45vw, 13px); }
   .nav-row { font-size: 11px; }
-  .description { padding-block: 52px 25px; max-width: 34ch; }
-  .meta-left, .meta-right { gap: 4px; min-height: 34px; }
+  .description { padding-block: 37px 13px; max-width: 34ch; }
+  .meta-left, .meta-right { gap: 4px; min-height: 26px; }
   .thumb-date { white-space: normal; }
   .toggle-btn { width: 22px; min-height: 34px; margin-right: 0; }
   .marquee-overlay { align-items: flex-start; }
@@ -119,12 +127,30 @@ body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; font
 .marquee-strip { display: flex; flex: none; align-items: center; gap: clamp(5px, .55vw, 10px); height: clamp(42px, calc(var(--cover-h) * .66), 181px); }
 .marquee-strip img { display: block; width: auto; height: 100%; max-width: none; object-fit: contain; flex: none; pointer-events: none; }
 .project-section[open] > .section-row .marquee-strip { opacity: .70; }
-/* Voyager 2, compact ephemeris in the masthead */
-.voyager-readout { display: inline-flex; align-items: baseline; gap: .45em; text-decoration: none; color: inherit; }
+/* Voyager telemetry shares the fixed status bar with the three contact links. */
+.voyager-readout { display: flex; justify-content: flex-end; align-items: baseline; gap: .55em; color: inherit; text-decoration: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .voyager-readout:hover .voyager-code { text-decoration: underline; }
 .voyager-readout:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
-.voyager-coordinates { font-size: .85em; letter-spacing: -.025em; }
-@media (max-width: 720px) {
-  .voyager-readout { position: relative; }
-  .voyager-coordinates { position: absolute; inset: calc(100% + 3px) 0 auto auto; }
+.voyager-code { font-size: clamp(10px, .8vw, 13px); }
+.voyager-coordinates { display: flex; gap: .42em; font-size: clamp(9px, .72vw, 12px); letter-spacing: -.025em; color: var(--meta); }
+.voyager-coordinates > span + span::before { content: '·'; margin-inline-end: .42em; }
+@media (max-width: 500px) {
+  .site-footer { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(max-content, 2fr); }
+  .voyager-readout { align-items: center; }
+  .voyager-coordinates { flex-wrap: wrap; justify-content: flex-end; gap: 0 .4em; width: 120px; }
+  .voyager-coordinates > span:last-child::before { content: none; }
 }
+
+.cv-download { align-self: center; display: inline-flex; gap: .3em; padding: 3px 7px; border-radius: 999px; border: 1px solid #222; background: #fff; color: #141414; text-decoration: none; line-height: 1; }
+.cv-download:hover { background: #e7e7e7; }
+.cv-download:focus-visible, .quantum-tool-link:focus-visible { outline: 1px solid var(--ink); outline-offset: 3px; }
+.project-section { scroll-margin-block: 36px 60px; }
+
+#quantum-type .marquee-wrap { overflow: clip; }
+#quantum-type[open] .quantum-track { opacity: 1; }
+.quantum-tool-link { flex: none; display: inline-flex; align-items: center; flex-wrap: nowrap; white-space: nowrap; gap: .18em; min-height: 1.06em; padding: .025em .25em; border: 1px solid currentColor; border-radius: 999px; background: var(--bg); color: var(--ink); text-decoration: none; font-size: .9em; letter-spacing: -.055em; line-height: .96; }
+.quantum-tool-arrow { display: block; flex: none; width: 0.7197em; height: 0.7197em; fill: currentColor; }
+.quantum-tool-link:is(:hover, :focus-visible) { background: var(--ink); color: var(--bg); }
+.quantum-project-description { margin: 0 0 .7em; max-width: 46ch; color: var(--meta); font-size: clamp(13px, 1.2vw, 20px); }
+:root:not(.motion-enabled) .quantum-track .marquee-cycle { gap: clamp(7px, 1.6vw, 24px); }
+:root:not(.motion-enabled) .quantum-track { font-size: clamp(17px, 4.65vw, 70px); }

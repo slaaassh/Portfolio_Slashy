@@ -43,20 +43,42 @@
   function animate(now) {
     const delta=last?Math.min((now-last)/1000,.05):0; last=now;
     if(motionEnabled && !document.hidden) for(const item of tracks) {
-      if(item.visible && !item.drag){ item.offset-=30*delta; apply(item); }
+      if(item.visible && !item.drag && !item.labHover && !item.labFocus){ item.offset-=30*delta; apply(item); }
     }
     requestAnimationFrame(animate);
   }
   for(const item of tracks) {
     const el=item.el;
     const minimumCopies = el.classList.contains("marquee-with-images") ? 4 : 12;
-    while (el.children.length < minimumCopies && el.firstElementChild) el.appendChild(el.firstElementChild.cloneNode(true));
+    while (el.children.length < minimumCopies && el.firstElementChild) {
+      const copy = el.firstElementChild.cloneNode(true);
+      const copyLink = copy.querySelector('.quantum-tool-link');
+      if (copyLink) {
+        copy.setAttribute('aria-hidden', 'true');
+        copyLink.tabIndex = -1;
+      }
+      el.appendChild(copy);
+    }
+    const lab = el.querySelector('.quantum-tool-link');
+    if (lab) {
+      el.addEventListener('pointerover', e => { item.labHover = !!e.target.closest('.quantum-tool-link'); });
+      el.addEventListener('pointerleave', () => { item.labHover = false; });
+      lab.addEventListener('focus', () => {
+        if (!lab.matches(':focus-visible')) return;
+        item.labFocus = true;
+        const x = lab.getBoundingClientRect().left - el.getBoundingClientRect().left;
+        item.offset = Math.min(0, 18 - x);
+        apply(item);
+      });
+      lab.addEventListener('blur', () => { item.labFocus = false; });
+    }
     measure(item); watcher?.observe(el);
     const resize = new ResizeObserver(() => { measure(item); apply(item); });
     resize.observe(el);
     el.addEventListener('pointerdown', e => {
       if(e.button!==0 || !motionEnabled) return;
       item.suppress=false;
+      if(e.target.closest('.quantum-tool-link')) return;
       item.drag={x:e.clientX,offset:item.offset,id:e.pointerId,moved:false};
     });
     el.addEventListener('pointermove', e => {
@@ -91,7 +113,16 @@
   if (!values || !source) return;
   const { epoch, coordinates } = JSON.parse(source.textContent);
   const positionTime = Date.parse(epoch);
-  const markup = (ra, dec, range) => `RA ${ra}° · DEC ${dec}° · ${range} AU`;
+  const fields = ['RA', 'DEC', ''];
+  const positionFields = fields.map(() => document.createElement("span"));
+  values.replaceChildren(...positionFields);
+  function showPosition(numbers) {
+    if (values.firstElementChild !== positionFields[0]) values.replaceChildren(...positionFields);
+    numbers.forEach((number, i) => {
+      const next = fields[i] ? fields[i] + ' ' + number + '°' : number + ' AU';
+      if (positionFields[i].textContent !== next) positionFields[i].textContent = next;
+    });
+  }
   function updateVoyager() {
     const day = (Date.now() - positionTime) / 86400000;
     if (day < 0 || day >= coordinates.length - 1) {
@@ -100,9 +131,17 @@
     }
     const i = Math.floor(day), f = day - i;
     const [ra, dec, range] = coordinates[i].map((x, k) => x + (coordinates[i + 1][k] - x) * f);
-    values.textContent = markup(ra.toFixed(3), dec.toFixed(3).replace('-', '−'), range.toFixed(6));
+    showPosition([ra.toFixed(3), dec.toFixed(3).replace('-', '−'), range.toFixed(6)]);
   }
   updateVoyager();
   setInterval(updateVoyager, 1000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) updateVoyager(); });
+})();
+
+(() => {
+  function showLinkedProject() {
+    if (location.hash === '#quantum-type') document.getElementById('quantum-type').open = true;
+  }
+  showLinkedProject();
+  window.addEventListener('hashchange', showLinkedProject);
 })();
