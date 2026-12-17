@@ -1,0 +1,101 @@
+(() => {
+  const time = document.getElementById('romaTime');
+  const clock = new Intl.DateTimeFormat('en-GB', { timeZone:'Europe/Rome', hour:'2-digit', minute:'2-digit' });
+  function tick() { time.textContent = 'Roma ' + clock.format(); }
+  tick();
+  setInterval(tick, 15000);
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const motionButton = document.getElementById('motionToggle');
+  const localPreview = ['localhost', '127.0.0.1'].includes(location.hostname) || location.protocol === 'file:';
+  let motionOverride = localPreview ? true : null;
+  let motionEnabled = false;
+  function refreshMotion() {
+    motionEnabled = motionOverride ?? !reduce.matches;
+    document.documentElement.classList.toggle('motion-enabled', motionEnabled);
+    motionButton.setAttribute('aria-pressed', String(motionEnabled));
+    motionButton.title = motionEnabled ? 'Pause scrolling titles' : 'Play scrolling titles';
+  }
+  refreshMotion();
+  motionButton.addEventListener('click', () => { motionOverride = !motionEnabled; refreshMotion(); });
+  reduce.addEventListener('change', refreshMotion);
+  const tracks = Array.from(document.querySelectorAll('.marquee-track'), el => ({el,offset:0,loop:0,drag:null,suppress:false,visible:true}));
+  function measure(item) {
+    const children=item.el.children;
+    const repeat = item.el.classList.contains("marquee-with-images") ? 1 : 2;
+    item.loop = children.length > repeat ? children[repeat].offsetLeft - children[0].offsetLeft : 0;
+  }
+  function apply(item) {
+    if (!item.loop) return;
+    item.offset = -(((-item.offset % item.loop) + item.loop) % item.loop);
+    item.el.style.transform = 'translate3d(' + item.offset + 'px,0,0)';
+  }
+  const watcher = typeof IntersectionObserver === 'function' ? new IntersectionObserver(entries => {
+    for(const entry of entries) { const i=tracks.find(t=>t.el===entry.target); if(i) i.visible=entry.isIntersecting; }
+  }) : null;
+  let last=0;
+  function animate(now) {
+    const delta=last?Math.min((now-last)/1000,.05):0; last=now;
+    if(motionEnabled && !document.hidden) for(const item of tracks) {
+      if(item.visible && !item.drag){ item.offset-=30*delta; apply(item); }
+    }
+    requestAnimationFrame(animate);
+  }
+  for(const item of tracks) {
+    const el=item.el;
+    const minimumCopies = el.classList.contains("marquee-with-images") ? 4 : 12;
+    while (el.children.length < minimumCopies && el.firstElementChild) el.appendChild(el.firstElementChild.cloneNode(true));
+    measure(item); watcher?.observe(el);
+    const resize = new ResizeObserver(() => { measure(item); apply(item); });
+    resize.observe(el);
+    el.addEventListener('pointerdown', e => {
+      if(e.button!==0 || !motionEnabled) return;
+      item.suppress=false;
+      item.drag={x:e.clientX,offset:item.offset,id:e.pointerId,moved:false};
+    });
+    el.addEventListener('pointermove', e => {
+      const d=item.drag;
+      if(!d || d.id!==e.pointerId) return;
+      if(!d.moved && Math.abs(e.clientX-d.x)<7) return;
+      if(!d.moved){ d.moved=true; el.setPointerCapture(e.pointerId); }
+      item.offset=d.offset+e.clientX-d.x; apply(item);
+    });
+    function stop(e){if(item.drag?.id!==e.pointerId) return; item.suppress=item.drag.moved; item.drag=null;}
+    el.addEventListener('pointerup',stop); el.addEventListener('pointercancel',stop); el.addEventListener('pointerleave',e=>{if(item.drag&&!item.drag.moved)stop(e);});
+    el.addEventListener('click',e=>{if(item.suppress){e.preventDefault(); e.stopPropagation(); item.suppress=false;}},true);
+  }
+  requestAnimationFrame(animate);
+  document.querySelectorAll('.project-motion').forEach(panel => {
+    panel.addEventListener('toggle', () => {
+      const stage=panel.querySelector('.motion-stage');
+      let video=stage.querySelector('video');
+      if(!panel.open){video?.pause(); return;}
+      if(video) return;
+      video=document.createElement('video'); video.controls=true; video.playsInline=true; video.preload='metadata';
+      video.poster=stage.dataset.poster; video.src=stage.dataset.video;
+      stage.appendChild(video);
+    });
+    panel.closest('.project-section').addEventListener('toggle',e=>{if(!e.currentTarget.open) panel.querySelector('video')?.pause();});
+  });
+})();
+
+(() => {
+  const values = document.querySelector('#voyagerCoordinates');
+  const source = document.querySelector('#voyagerData');
+  if (!values || !source) return;
+  const { epoch, coordinates } = JSON.parse(source.textContent);
+  const positionTime = Date.parse(epoch);
+  const markup = (ra, dec, range) => `RA ${ra}° · DEC ${dec}° · ${range} AU`;
+  function updateVoyager() {
+    const day = (Date.now() - positionTime) / 86400000;
+    if (day < 0 || day >= coordinates.length - 1) {
+      values.textContent = 'Ephemeris unavailable';
+      return;
+    }
+    const i = Math.floor(day), f = day - i;
+    const [ra, dec, range] = coordinates[i].map((x, k) => x + (coordinates[i + 1][k] - x) * f);
+    values.textContent = markup(ra.toFixed(3), dec.toFixed(3).replace('-', '−'), range.toFixed(6));
+  }
+  updateVoyager();
+  setInterval(updateVoyager, 1000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) updateVoyager(); });
+})();
