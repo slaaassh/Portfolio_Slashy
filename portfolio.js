@@ -219,8 +219,19 @@
 
 (() => {
   function showLinkedProject() {
-    if (location.hash === '#quantum-type') document.getElementById('quantum-type').open = true;
+    if (location.hash === '#quantum-type') { const project = document.getElementById('quantum-type'); if (project?.matches('details')) project.open = true; }
   }
   showLinkedProject();
   window.addEventListener('hashchange', showLinkedProject);
+})();
+
+(() => {
+  const button = document.querySelector('.other-work-toggle');
+  const archive = document.getElementById('archive');
+  if (!button || !archive) return;
+  const sync = () => button.setAttribute('aria-expanded', String(archive.open));
+  button.addEventListener('click', () => { archive.open = !archive.open; sync(); });
+  archive.addEventListener('toggle', sync);
+  sync();
+  button.hidden = false;
 })();
