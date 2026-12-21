@@ -8,7 +8,7 @@
   <title>Portfolio Slash</title>
   <script>
     try {
-      const theme = localStorage.getItem('portfolio-theme');
+      const theme = location.hostname === 'dev.matteobatocchi.it' ? 'light' : localStorage.getItem('portfolio-theme');
       if (theme === 'grey' || theme === 'dark') document.documentElement.dataset.theme = theme;
     } catch {}
   </script>
