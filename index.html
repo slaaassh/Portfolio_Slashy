@@ -1,22 +1,703 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
+  <link rel="icon" type="image/png" sizes="64x64" href="./favicon-lenghelu.png">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Matteo Batocchi Portfolio</title>
-
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="style.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Symbols&display=swap" rel="stylesheet">
-  <link rel="icon" href="src/favicon.png" type="image/png">
+  <meta name="description" content="Matteo Batocchi — graphic design, art direction and education.">
+  <title>Portfolio Slash</title>
+  <script>
+    try {
+      const theme = location.hostname === 'dev.matteobatocchi.it' ? 'light' : localStorage.getItem('portfolio-theme');
+      if (theme === 'grey' || theme === 'dark') document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./portfolio.js"></script>
 </head>
-
 <body>
-  <picture class="wip-container">
-    <source media="(max-width: 768px)" srcset="src/wip/wip_mobile.png">
-
-    <source media="(min-width: 769px)" srcset="src/wip/wip_desktop.png">
-    <img src="src/wip/wip_desktop.png" alt="Website Work in Progress">
-  </picture>
+  <header class="top-nav"><div class="nav-row">
+    <span class="nav-text nav-logo">Matteo Batocchi</span>
+    <span class="nav-text" id="romaTime"></span>
+    <span class="nav-text nav-actions"><a class="cv-download" href="./cv/matteo-batocchi-cv.pdf" download="Matteo-Batocchi-CV.pdf" aria-label="Download CV (PDF)">CV <span aria-hidden="true">↓</span></a><span class="theme-switch" role="radiogroup" aria-label="Color theme"><label class="theme-option" title="White"><input class="sr-only" type="radio" name="theme" value="light" aria-label="White" checked><span class="theme-swatch" aria-hidden="true"></span></label><label class="theme-option" title="Grey"><input class="sr-only" type="radio" name="theme" value="grey" aria-label="Grey"><span class="theme-swatch" aria-hidden="true"></span></label><label class="theme-option" title="Black"><input class="sr-only" type="radio" name="theme" value="dark" aria-label="Black"><span class="theme-swatch" aria-hidden="true"></span></label></span></span>
+  </div></header>
+  <main class="content">
+    <h1 class="sr-only">Matteo Batocchi — selected work</h1>
+    <p class="description">Art direction and visual design for music, nightlife and cultural events, across visual identities, campaigns and motion.</p>
+    <details class="project-section" id="dissonanze">
+<summary class="section-row">
+  <div class="section-left">
+    <div class="section-meta"><div class="meta-left"><span class="thumb-work">Art Direction</span><span class="thumb-studio">w/ Studio Natale</span></div></div>
+    <div class="marquee-wrap">
+      <h2 class="sr-only">Dissonanze 26</h2>
+      <div class="marquee-track marquee-with-images" aria-hidden="true"><span class="marquee-cycle"><span class="marquee-word">Dissonanze 26</span><span class="marquee-strip"><img src="./src/portfolio/dissonanze/film-screen-and-booth-480.jpg" width="480" height="318" alt="" decoding="async" draggable="false"><img src="./src/portfolio/dissonanze/motion-thumb.jpg" width="480" height="600" alt="" decoding="async" draggable="false"><img src="./src/portfolio/dissonanze/film-outdoor-stage-480.jpg" width="480" height="318" alt="" decoding="async" draggable="false"><img src="./src/portfolio/dissonanze/tote-application-480.jpg" width="480" height="480" alt="" decoding="async" draggable="false"><img src="./src/portfolio/dissonanze/film-night-set-480.jpg" width="480" height="724" alt="" decoding="async" draggable="false"><img src="./src/portfolio/dissonanze/film-auditorium-arrival-480.jpg" width="480" height="318" alt="" decoding="async" draggable="false"><img src="./src/portfolio/dissonanze/artist-card-480.jpg" width="480" height="600" alt="" decoding="async" draggable="false"><img src="./src/portfolio/dissonanze/film-light-trails-480.jpg" width="480" height="724" alt="" decoding="async" draggable="false"><img src="./src/portfolio/dissonanze/release-motion-thumb.jpg" width="480" height="600" alt="" decoding="async" draggable="false"><img src="./src/portfolio/dissonanze/film-dancefloor-480.jpg" width="480" height="724" alt="" decoding="async" draggable="false"><img src="./src/portfolio/dissonanze/film-stage-view-480.jpg" width="480" height="724" alt="" decoding="async" draggable="false"></span></span></div>
+      <div class="marquee-overlay"><p class="overlay-desc">Visual identity and campaign for the return of Dissonanze, from the line-up and artist cards to moving images and the festival space.</p></div>
+    </div>
+  </div>
+  <div class="project-thumb-col">
+    <div class="meta-right"><time class="thumb-date" datetime="2026">2026</time><span class="toggle-btn" aria-hidden="true"></span></div>
+    <div class="thumb-preview thumb-folder">
+  <svg class="project-folder-icon" data-project-mark="dissonanze" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="dissonanze-folder-tone" x2="0" y2="1"><stop stop-color="#ceced0"/><stop offset="1" stop-color="#bcbcc0"/></linearGradient>
+      <filter id="dissonanze-deboss" x="-14%" y="-25%" width="128%" height="160%" color-interpolation-filters="sRGB">
+        <feDropShadow dx="0" dy=".60" stdDeviation=".13" flood-color="#f6f6f8" flood-opacity=".82"/>
+        <feDropShadow dx="0" dy="-.43" stdDeviation=".17" flood-color="#414147" flood-opacity=".55"/>
+      </filter>
+    </defs>
+    <g fill="url(#dissonanze-folder-tone)"><g><g><path d="M0,17.72v58.43h96V22.51c0-2.64-2.14-4.78-4.78-4.78H0Z"/><path d="M26.77,10.54H4.88C2.19,10.54,0,12.73,0,15.42v2.3h35.41s-6.14-6.15-6.14-6.15c-.66-.66-1.56-1.04-2.5-1.04Z"/></g><rect y="22.62" width="96" height="62.37" rx="4.01" ry="4.01"/></g></g>
+    <g fill="#55555a" filter="url(#dissonanze-deboss)"><text class="folder-initials" x="48" y="65.5" text-anchor="middle">DS</text></g>
+  </svg>
+</div>
+  </div>
+</summary>
+<div class="project-body">
+  <div class="media-grid" data-pack-gallery>
+    <figure class="media-cell"><figcaption class="cell-date">Stage identity</figcaption><div class="cell-thumb photo"><img src="./src/portfolio/dissonanze/film-screen-and-booth-1200.jpg" width="1200" height="795" srcset="./src/portfolio/dissonanze/film-screen-and-booth-480.jpg 480w, ./src/portfolio/dissonanze/film-screen-and-booth-1200.jpg 1200w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="Black-and-white film photo of a DJ booth with the Dissonanze name on the stage screen" loading="lazy" decoding="async"></div></figure>
+    <figure class="media-cell media-video"><figcaption class="cell-date">Digital screen</figcaption><div class="cell-thumb"><video class="gallery-video" aria-label="Dissonanze campaign on a digital display" width="768" height="960" muted loop playsinline controls preload="none" poster="./src/portfolio/dissonanze/motion-poster.jpg" data-src="./src/portfolio/dissonanze/motion.mp4"></video><noscript><a href="./src/portfolio/dissonanze/motion.mp4">Open video</a></noscript></div></figure>
+    <figure class="media-cell"><figcaption class="cell-date">Outdoor stage</figcaption><div class="cell-thumb photo"><img src="./src/portfolio/dissonanze/film-outdoor-stage-1200.jpg" width="1200" height="795" srcset="./src/portfolio/dissonanze/film-outdoor-stage-480.jpg 480w, ./src/portfolio/dissonanze/film-outdoor-stage-1200.jpg 1200w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="Black-and-white film photo from the outdoor DJ booth looking onto the crowd" loading="lazy" decoding="async"></div></figure>
+    <figure class="media-cell"><figcaption class="cell-date">Merchandise artwork</figcaption><div class="cell-thumb contain"><img src="./src/portfolio/dissonanze/tote-application-1200.jpg" width="1200" height="1200" srcset="./src/portfolio/dissonanze/tote-application-480.jpg 480w, ./src/portfolio/dissonanze/tote-application-1200.jpg 1200w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="Pink Dissonanze composition with textured graphics and the festival wordmark" loading="lazy" decoding="async"></div></figure>
+    <figure class="media-cell"><figcaption class="cell-date">Night set</figcaption><div class="cell-thumb photo"><img src="./src/portfolio/dissonanze/film-night-set-1200.jpg" width="1200" height="1811" srcset="./src/portfolio/dissonanze/film-night-set-480.jpg 480w, ./src/portfolio/dissonanze/film-night-set-1200.jpg 1200w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="A flash photograph of a DJ at the decks, shot on black-and-white film" loading="lazy" decoding="async"></div></figure>
+    <figure class="media-cell"><figcaption class="cell-date">Auditorium</figcaption><div class="cell-thumb photo"><img src="./src/portfolio/dissonanze/film-auditorium-arrival-1200.jpg" width="1200" height="795" srcset="./src/portfolio/dissonanze/film-auditorium-arrival-480.jpg 480w, ./src/portfolio/dissonanze/film-auditorium-arrival-1200.jpg 1200w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="Black-and-white film photo of the crowd arriving at the open-air stage" loading="lazy" decoding="async"></div></figure>
+    <figure class="media-cell "><figcaption class="cell-date">Artist card</figcaption><div class="cell-thumb contain"><img src="./src/portfolio/dissonanze/artist-card-960.jpg" width="960" height="1200" srcset="./src/portfolio/dissonanze/artist-card-480.jpg 480w, ./src/portfolio/dissonanze/artist-card-960.jpg 960w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="Björk artist card from the Dissonanze campaign" loading="lazy" decoding="async"></div></figure>
+    <figure class="media-cell"><figcaption class="cell-date">Lights in motion</figcaption><div class="cell-thumb photo"><img src="./src/portfolio/dissonanze/film-light-trails-1200.jpg" width="1200" height="1811" srcset="./src/portfolio/dissonanze/film-light-trails-480.jpg 480w, ./src/portfolio/dissonanze/film-light-trails-1200.jpg 1200w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="Black-and-white long-exposure film photo of light trails around the DJ booth" loading="lazy" decoding="async"></div></figure>
+    <figure class="media-cell media-video"><figcaption class="cell-date">Festival announcement</figcaption><div class="cell-thumb"><video class="gallery-video" aria-label="Animated Dissonanze announcement in pink and white" width="768" height="960" muted loop playsinline controls preload="none" poster="./src/portfolio/dissonanze/release-motion-poster.jpg" data-src="./src/portfolio/dissonanze/release-motion.mp4"></video><noscript><a href="./src/portfolio/dissonanze/release-motion.mp4">Open video</a></noscript></div></figure>
+    <figure class="media-cell"><figcaption class="cell-date">Dancefloor</figcaption><div class="cell-thumb photo"><img src="./src/portfolio/dissonanze/film-dancefloor-1200.jpg" width="1200" height="1811" srcset="./src/portfolio/dissonanze/film-dancefloor-480.jpg 480w, ./src/portfolio/dissonanze/film-dancefloor-1200.jpg 1200w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="A dancer raising their arms, shot on black-and-white film" loading="lazy" decoding="async"></div></figure>
+    <figure class="media-cell"><figcaption class="cell-date">From the stage</figcaption><div class="cell-thumb photo"><img src="./src/portfolio/dissonanze/film-stage-view-1200.jpg" width="1200" height="1811" srcset="./src/portfolio/dissonanze/film-stage-view-480.jpg 480w, ./src/portfolio/dissonanze/film-stage-view-1200.jpg 1200w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="Black-and-white film photo taken onstage, looking toward the audience" loading="lazy" decoding="async"></div></figure>
+  </div>
+</div>
+</details>
+<details class="project-section" id="videocitta">
+<summary class="section-row">
+  <div class="section-left">
+    <div class="section-meta"><div class="meta-left"><span class="thumb-work">Art Direction</span><span class="thumb-studio">w/ Studio Natale</span></div></div>
+    <div class="marquee-wrap">
+      <h2 class="sr-only">Videocittà Watercult</h2>
+      <div class="marquee-track marquee-with-images" aria-hidden="true"><span class="marquee-cycle"><span class="marquee-word">Videocittà Watercult</span><span class="marquee-strip"><img src="./src/portfolio/videocitta/gazometro-installation-480.jpg" width="480" height="600" alt="" decoding="async" draggable="false"><img src="./src/portfolio/videocitta/watercult-design-composition-480.jpg" width="480" height="600" alt="" decoding="async" draggable="false"><img src="./src/portfolio/videocitta/performance-photo-480.jpg" width="480" height="600" alt="" decoding="async" draggable="false"><img src="./src/portfolio/videocitta/watercult-cards-poster.jpg" width="768" height="960" alt="" decoding="async" draggable="false"><img src="./src/portfolio/videocitta/documentation-night-installation-480.jpg" width="480" height="599" alt="" decoding="async" draggable="false"><img src="./src/portfolio/videocitta/watercult-artwork-composition-480.jpg" width="480" height="600" alt="" decoding="async" draggable="false"><img src="./src/portfolio/videocitta/gazometro-sky-photo-480.jpg" width="480" height="599" alt="" decoding="async" draggable="false"></span></span></div>
+      <div class="marquee-overlay"><p class="overlay-desc">Art direction for Watercult at Rome’s Gazometro, bringing the identity across editorial layouts, digital graphics and the festival experience.</p></div>
+    </div>
+  </div>
+  <div class="project-thumb-col">
+    <div class="meta-right"><time class="thumb-date" datetime="2026">2026</time><span class="toggle-btn" aria-hidden="true"></span></div>
+    <div class="thumb-preview thumb-folder">
+  <svg class="project-folder-icon" data-project-mark="videocitta" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="videocitta-folder-tone" x2="0" y2="1"><stop stop-color="#ceced0"/><stop offset="1" stop-color="#bcbcc0"/></linearGradient>
+      <filter id="videocitta-deboss" x="-14%" y="-25%" width="128%" height="160%" color-interpolation-filters="sRGB">
+        <feDropShadow dx="0" dy=".60" stdDeviation=".13" flood-color="#f6f6f8" flood-opacity=".82"/>
+        <feDropShadow dx="0" dy="-.43" stdDeviation=".17" flood-color="#414147" flood-opacity=".55"/>
+      </filter>
+    </defs>
+    <g fill="url(#videocitta-folder-tone)"><g><g><path d="M0,17.72v58.43h96V22.51c0-2.64-2.14-4.78-4.78-4.78H0Z"/><path d="M26.77,10.54H4.88C2.19,10.54,0,12.73,0,15.42v2.3h35.41s-6.14-6.15-6.14-6.15c-.66-.66-1.56-1.04-2.5-1.04Z"/></g><rect y="22.62" width="96" height="62.37" rx="4.01" ry="4.01"/></g></g>
+    <g fill="#55555a" filter="url(#videocitta-deboss)"><text class="folder-initials" x="48" y="65.5" text-anchor="middle">VC</text></g>
+  </svg>
+</div>
+  </div>
+</summary>
+<div class="project-body">
+  <div class="media-grid" data-pack-gallery>
+    <figure class="media-cell"><figcaption class="cell-date">Gazometro installation</figcaption><div class="cell-thumb contain"><img src="./src/portfolio/videocitta/gazometro-installation-1200.jpg" width="1081" height="1351" srcset="./src/portfolio/videocitta/gazometro-installation-480.jpg 480w, ./src/portfolio/videocitta/gazometro-installation-1200.jpg 1081w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="White-blue light traces projected around the Gazometro structure" loading="lazy" decoding="async"></div></figure>
+    <figure class="media-cell"><figcaption class="cell-date">Watercult graphic studies</figcaption><div class="cell-thumb photo"><img src="./src/portfolio/videocitta/watercult-design-composition-1200.jpg" width="1081" height="1351" srcset="./src/portfolio/videocitta/watercult-design-composition-480.jpg 480w, ./src/portfolio/videocitta/watercult-design-composition-1200.jpg 1081w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="Existing carousel composition of the Gazometro structure, diagrams and graphic treatments" loading="lazy" decoding="async"></div></figure>
+    <figure class="media-cell"><figcaption class="cell-date">Main stage</figcaption><div class="cell-thumb photo"><img src="./src/portfolio/videocitta/performance-photo-1200.jpg" width="1081" height="1351" srcset="./src/portfolio/videocitta/performance-photo-480.jpg 480w, ./src/portfolio/videocitta/performance-photo-1200.jpg 1081w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="Blue stage beams above the audience at Videocittà Watercult" loading="lazy" decoding="async"></div></figure>
+    <figure class="media-cell media-video"><figcaption class="cell-date">Artist cards · Social post</figcaption><div class="cell-thumb"><video class="gallery-video" aria-label="Videocittà Watercult artist cards scrolling in the original campaign post" width="768" height="960" muted loop playsinline controls preload="none" poster="./src/portfolio/videocitta/watercult-cards-poster.jpg" data-src="./src/portfolio/videocitta/watercult-cards.mp4"></video><noscript><a href="./src/portfolio/videocitta/watercult-cards.mp4">Open video</a></noscript></div></figure>
+    <figure class="media-cell"><figcaption class="cell-date">Night installation</figcaption><div class="cell-thumb photo"><img src="./src/portfolio/videocitta/documentation-night-installation-1200.jpg" width="1081" height="1350" srcset="./src/portfolio/videocitta/documentation-night-installation-480.jpg 480w, ./src/portfolio/videocitta/documentation-night-installation-1200.jpg 1081w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="A large blue Videocittà screen beneath the Gazometro light installation at night" loading="lazy" decoding="async"></div></figure>
+    <figure class="media-cell"><figcaption class="cell-date">Programme compositions</figcaption><div class="cell-thumb photo"><img src="./src/portfolio/videocitta/watercult-artwork-composition-1200.jpg" width="1081" height="1351" srcset="./src/portfolio/videocitta/watercult-artwork-composition-480.jpg 480w, ./src/portfolio/videocitta/watercult-artwork-composition-1200.jpg 1081w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="Existing social composition of Watercult artist and programme graphics" loading="lazy" decoding="async"></div></figure>
+    <figure class="media-cell"><figcaption class="cell-date">Light and smoke</figcaption><div class="cell-thumb photo"><img src="./src/portfolio/videocitta/gazometro-sky-photo-1200.jpg" width="1081" height="1350" srcset="./src/portfolio/videocitta/gazometro-sky-photo-480.jpg 480w, ./src/portfolio/videocitta/gazometro-sky-photo-1200.jpg 1081w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="Blue smoke and coloured light above the dark stage at the Gazometro" loading="lazy" decoding="async"></div></figure>
+  </div>
+</div>
+</details>
+<details class="project-section" id="phublic">
+<summary class="section-row"><div class="section-left"><div class="section-meta"><div class="meta-left"><span class="thumb-work">Motion Design</span></div></div><div class="marquee-wrap"><h2 class="sr-only">Phublic</h2><div class="marquee-track marquee-with-images" aria-hidden="true"><span class="marquee-cycle"><span class="marquee-word">Phublic</span><span class="marquee-strip"><img src="./src/portfolio/phublic/noir-480.jpg" width="480" height="270" alt="" decoding="async" draggable="false"><img src="./src/portfolio/phublic/phublic-symbols-480.jpg" width="480" height="231" alt="" decoding="async" draggable="false"><img src="./src/portfolio/phublic/opening-480.jpg" width="480" height="270" alt="" decoding="async" draggable="false"><img src="./src/portfolio/phublic/tribe-graphic-480.jpg" width="480" height="270" alt="" decoding="async" draggable="false"><img src="./src/portfolio/phublic/tribe-480.jpg" width="480" height="270" alt="" decoding="async" draggable="false"></span></span></div><div class="marquee-overlay"><p class="overlay-desc">Motion visuals and graphic studies for Phublic, from the opening sequence to Noir and Tribe.</p></div></div></div>
+<div class="project-thumb-col"><div class="meta-right"><span class="thumb-date">2025</span><span class="toggle-btn" aria-hidden="true"></span></div><div class="thumb-preview thumb-folder"><svg class="project-folder-icon" data-project-mark="phublic" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="phublic-folder-tone" x2="0" y2="1"><stop stop-color="#ceced0"/><stop offset="1" stop-color="#bcbcc0"/></linearGradient>
+      <filter id="phublic-deboss" x="-14%" y="-25%" width="128%" height="160%" color-interpolation-filters="sRGB">
+        <feDropShadow dx="0" dy=".60" stdDeviation=".13" flood-color="#f6f6f8" flood-opacity=".82"/>
+        <feDropShadow dx="0" dy="-.43" stdDeviation=".17" flood-color="#414147" flood-opacity=".55"/>
+      </filter>
+    </defs>
+    <g fill="url(#phublic-folder-tone)"><g><g><path d="M0,17.72v58.43h96V22.51c0-2.64-2.14-4.78-4.78-4.78H0Z"/><path d="M26.77,10.54H4.88C2.19,10.54,0,12.73,0,15.42v2.3h35.41s-6.14-6.15-6.14-6.15c-.66-.66-1.56-1.04-2.5-1.04Z"/></g><rect y="22.62" width="96" height="62.37" rx="4.01" ry="4.01"/></g></g>
+    <g fill="#55555a" filter="url(#phublic-deboss)"><text class="folder-initials" x="48" y="65.5" text-anchor="middle">PB</text></g>
+  </svg></div></div></summary>
+<div class="project-body"><div class="media-grid" data-pack-gallery>
+<figure class="media-cell media-video"><figcaption class="cell-date">Noir</figcaption><div class="cell-thumb"><video class="gallery-video" aria-label="Noir" width="960" height="540" muted loop playsinline controls preload="none" poster="./src/portfolio/phublic/noir-poster.jpg" data-src="./src/portfolio/phublic/noir.mp4"></video><noscript><a href="./src/portfolio/phublic/noir.mp4">Open video</a></noscript></div></figure>
+<figure class="media-cell"><figcaption class="cell-date">Phublic graphic study</figcaption><div class="cell-thumb"><img src="./src/portfolio/phublic/phublic-symbols-1200.jpg" width="1200" height="577" srcset="./src/portfolio/phublic/phublic-symbols-480.jpg 480w, ./src/portfolio/phublic/phublic-symbols-1200.jpg 1200w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="Phublic graphic study" loading="lazy" decoding="async"></div></figure>
+<figure class="media-cell media-video"><figcaption class="cell-date">Opening visual</figcaption><div class="cell-thumb"><video class="gallery-video" aria-label="Opening visual" width="960" height="540" muted loop playsinline controls preload="none" poster="./src/portfolio/phublic/opening-poster.jpg" data-src="./src/portfolio/phublic/opening.mp4"></video><noscript><a href="./src/portfolio/phublic/opening.mp4">Open video</a></noscript></div></figure>
+<figure class="media-cell"><figcaption class="cell-date">Tribe graphic</figcaption><div class="cell-thumb"><img src="./src/portfolio/phublic/tribe-graphic-1200.jpg" width="1200" height="676" srcset="./src/portfolio/phublic/tribe-graphic-480.jpg 480w, ./src/portfolio/phublic/tribe-graphic-1200.jpg 1200w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="Tribe graphic" loading="lazy" decoding="async"></div></figure>
+<figure class="media-cell media-video"><figcaption class="cell-date">Tribe visual</figcaption><div class="cell-thumb"><video class="gallery-video" aria-label="Tribe visual" width="960" height="540" muted loop playsinline controls preload="none" poster="./src/portfolio/phublic/tribe-poster.jpg" data-src="./src/portfolio/phublic/tribe.mp4"></video><noscript><a href="./src/portfolio/phublic/tribe.mp4">Open video</a></noscript></div></figure>
+</div></div></details>
+<details class="project-section" id="vision-club">
+<summary class="section-row"><div class="section-left"><div class="section-meta"><div class="meta-left"><span class="thumb-work">Visual Identity &amp; Motion</span><span class="thumb-studio">w/ Studio Natale</span></div></div><div class="marquee-wrap"><h2 class="sr-only">Vision Club</h2><div class="marquee-track marquee-with-images" aria-hidden="true"><span class="marquee-cycle"><span class="marquee-word">Vision Club</span><span class="marquee-strip"><img src="./src/portfolio/vision-club/venue-480.jpg" width="480" height="320" alt="" decoding="async" draggable="false"><img src="./src/portfolio/vision-club/identity-motion-480.jpg" width="480" height="600" alt="" decoding="async" draggable="false"><img src="./src/portfolio/vision-club/billboard-480.jpg" width="480" height="320" alt="" decoding="async" draggable="false"><img src="./src/portfolio/vision-club/triptica-poster-motion-480.jpg" width="480" height="600" alt="" decoding="async" draggable="false"><img src="./src/portfolio/vision-club/campaign-artwork-480.jpg" width="480" height="600" alt="" decoding="async" draggable="false"><img src="./src/portfolio/vision-club/triptica-visual-480.jpg" width="480" height="600" alt="" decoding="async" draggable="false"><img src="./src/portfolio/vision-club/campaign-digital-480.jpg" width="480" height="320" alt="" decoding="async" draggable="false"></span></span></div><div class="marquee-overlay"><p class="overlay-desc">Dynamic identity for the opening of Vision Club in L&rsquo;Aquila, across launch artwork, motion and Triptica event graphics.</p></div></div></div>
+<div class="project-thumb-col"><div class="meta-right"><span class="thumb-date">2025</span><span class="toggle-btn" aria-hidden="true"></span></div><div class="thumb-preview thumb-folder"><svg class="project-folder-icon" data-project-mark="vision-club" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="vision-club-folder-tone" x2="0" y2="1"><stop stop-color="#ceced0"/><stop offset="1" stop-color="#bcbcc0"/></linearGradient>
+      <filter id="vision-club-deboss" x="-14%" y="-25%" width="128%" height="160%" color-interpolation-filters="sRGB">
+        <feDropShadow dx="0" dy=".60" stdDeviation=".13" flood-color="#f6f6f8" flood-opacity=".82"/>
+        <feDropShadow dx="0" dy="-.43" stdDeviation=".17" flood-color="#414147" flood-opacity=".55"/>
+      </filter>
+    </defs>
+    <g fill="url(#vision-club-folder-tone)"><g><g><path d="M0,17.72v58.43h96V22.51c0-2.64-2.14-4.78-4.78-4.78H0Z"/><path d="M26.77,10.54H4.88C2.19,10.54,0,12.73,0,15.42v2.3h35.41s-6.14-6.15-6.14-6.15c-.66-.66-1.56-1.04-2.5-1.04Z"/></g><rect y="22.62" width="96" height="62.37" rx="4.01" ry="4.01"/></g></g>
+    <g fill="#55555a" filter="url(#vision-club-deboss)"><text class="folder-initials" x="48" y="65.5" text-anchor="middle">V</text></g>
+  </svg></div></div></summary>
+<div class="project-body"><div class="media-grid" data-pack-gallery>
+<figure class="media-cell"><figcaption class="cell-date">Opening campaign</figcaption><div class="cell-thumb"><img src="./src/portfolio/vision-club/venue-1200.jpg" width="1200" height="799" srcset="./src/portfolio/vision-club/venue-480.jpg 480w, ./src/portfolio/vision-club/venue-1200.jpg 1200w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="Opening campaign" loading="lazy" decoding="async"></div></figure>
+<figure class="media-cell media-video"><figcaption class="cell-date">Identity in motion</figcaption><div class="cell-thumb"><video class="gallery-video" aria-label="Identity in motion" width="768" height="960" muted loop playsinline controls preload="none" poster="./src/portfolio/vision-club/identity-motion-poster.jpg" data-src="./src/portfolio/vision-club/identity-motion.mp4"></video><noscript><a href="./src/portfolio/vision-club/identity-motion.mp4">Open video</a></noscript></div></figure>
+<figure class="media-cell"><figcaption class="cell-date">Outdoor campaign</figcaption><div class="cell-thumb"><img src="./src/portfolio/vision-club/billboard-1200.jpg" width="1200" height="800" srcset="./src/portfolio/vision-club/billboard-480.jpg 480w, ./src/portfolio/vision-club/billboard-1200.jpg 1200w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="Outdoor campaign" loading="lazy" decoding="async"></div></figure>
+<figure class="media-cell media-video"><figcaption class="cell-date">Triptica motion poster</figcaption><div class="cell-thumb"><video class="gallery-video" aria-label="Triptica motion poster" width="768" height="960" muted loop playsinline controls preload="none" poster="./src/portfolio/vision-club/triptica-poster-motion-poster.jpg" data-src="./src/portfolio/vision-club/triptica-poster-motion.mp4"></video><noscript><a href="./src/portfolio/vision-club/triptica-poster-motion.mp4">Open video</a></noscript></div></figure>
+<figure class="media-cell"><figcaption class="cell-date">Campaign composition</figcaption><div class="cell-thumb"><img src="./src/portfolio/vision-club/campaign-artwork-1200.jpg" width="1080" height="1350" srcset="./src/portfolio/vision-club/campaign-artwork-480.jpg 480w, ./src/portfolio/vision-club/campaign-artwork-1200.jpg 1080w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="Campaign composition" loading="lazy" decoding="async"></div></figure>
+<figure class="media-cell media-video"><figcaption class="cell-date">Triptica line-up motion</figcaption><div class="cell-thumb"><video class="gallery-video" aria-label="Triptica line-up motion" width="768" height="960" muted loop playsinline controls preload="none" poster="./src/portfolio/vision-club/triptica-visual-poster.jpg" data-src="./src/portfolio/vision-club/triptica-visual.mp4"></video><noscript><a href="./src/portfolio/vision-club/triptica-visual.mp4">Open video</a></noscript></div></figure>
+<figure class="media-cell"><figcaption class="cell-date">Digital application</figcaption><div class="cell-thumb"><img src="./src/portfolio/vision-club/campaign-digital-1200.jpg" width="1200" height="800" srcset="./src/portfolio/vision-club/campaign-digital-480.jpg 480w, ./src/portfolio/vision-club/campaign-digital-1200.jpg 1200w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="Digital application" loading="lazy" decoding="async"></div></figure>
+</div></div></details>
+<details class="project-section" id="face">
+<summary class="section-row">
+  <div class="section-left">
+    <div class="section-meta"><div class="meta-left"><span class="thumb-work">Art Direction &amp; Motion</span></div></div>
+    <div class="marquee-wrap">
+      <h2 class="sr-only">FACE</h2>
+      <div class="marquee-track marquee-with-images" aria-hidden="true"><span class="marquee-cycle"><span class="marquee-word">FACE</span><span class="marquee-strip"><img src="./src/portfolio/face/face-wordmark-480.jpg" width="480" height="480" alt="" decoding="async" draggable="false"><img src="./src/portfolio/face/ponte-season-post-480.jpg" width="480" height="600" alt="" decoding="async" draggable="false"><img src="./src/portfolio/face/face-artboard6-960.jpg" width="425" height="489" alt="" decoding="async" draggable="false"><img src="./src/portfolio/face/perfume-poster.jpg" width="1080" height="1920" alt="" decoding="async" draggable="false"><img src="./src/portfolio/face/concalma-blue-white-480.jpg" width="480" height="600" alt="" decoding="async" draggable="false"><img src="./src/portfolio/face/mostro-short-reel-480.jpg" width="480" height="854" alt="" decoding="async" draggable="false"><img src="./src/portfolio/face/mostro-pop-up-480.jpg" width="480" height="600" alt="" decoding="async" draggable="false"></span></span></div>
+      <div class="marquee-overlay"><p class="overlay-desc">Visual identity, club posters and live visuals for FACE, including the Paramida visuals for Circolo degli Illuminati.</p></div>
+    </div>
+  </div>
+  <div class="project-thumb-col">
+    <div class="meta-right"><time class="thumb-date" datetime="2026">2026</time><span class="toggle-btn" aria-hidden="true"></span></div>
+    <div class="thumb-preview thumb-folder">
+  <svg class="project-folder-icon" data-project-mark="face" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="face-folder-tone" x2="0" y2="1"><stop stop-color="#ceced0"/><stop offset="1" stop-color="#bcbcc0"/></linearGradient>
+      <filter id="face-deboss" x="-14%" y="-25%" width="128%" height="160%" color-interpolation-filters="sRGB">
+        <feDropShadow dx="0" dy=".60" stdDeviation=".13" flood-color="#f6f6f8" flood-opacity=".82"/>
+        <feDropShadow dx="0" dy="-.43" stdDeviation=".17" flood-color="#414147" flood-opacity=".55"/>
+      </filter>
+    </defs>
+    <g fill="url(#face-folder-tone)"><g><g><path d="M0,17.72v58.43h96V22.51c0-2.64-2.14-4.78-4.78-4.78H0Z"/><path d="M26.77,10.54H4.88C2.19,10.54,0,12.73,0,15.42v2.3h35.41s-6.14-6.15-6.14-6.15c-.66-.66-1.56-1.04-2.5-1.04Z"/></g><rect y="22.62" width="96" height="62.37" rx="4.01" ry="4.01"/></g></g>
+    <g fill="#55555a" filter="url(#face-deboss)"><text class="folder-initials" x="48" y="65.5" text-anchor="middle">FA</text></g>
+  </svg>
+    </div>
+  </div>
+</summary>
+<div class="project-body">
+  <div class="media-grid" data-pack-gallery>
+    <figure class="media-cell"><figcaption class="cell-date">FACE · Wordmark</figcaption><div class="cell-thumb contain"><img src="./src/portfolio/face/face-wordmark-960.jpg" width="960" height="960" srcset="./src/portfolio/face/face-wordmark-480.jpg 480w, ./src/portfolio/face/face-wordmark-960.jpg 960w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="New FACE wordmark in black slanted script" loading="lazy" decoding="async"></div></figure>
+    <figure class="media-cell media-video"><figcaption class="cell-date">FACE · Butterfly season post</figcaption><div class="cell-thumb"><video class="gallery-video" aria-label="Original FACE motion post announcing the Butterfly season" width="768" height="960" muted loop playsinline controls preload="none" poster="./src/portfolio/face/ponte-season-post-poster.jpg" data-src="./src/portfolio/face/ponte-season-post.mp4"></video><noscript><a href="./src/portfolio/face/ponte-season-post.mp4">Open video</a></noscript></div></figure>
+    <figure class="media-cell"><figcaption class="cell-date">FACE · Electronic Movement</figcaption><div class="cell-thumb contain"><img src="./src/portfolio/face/face-artboard6-960.jpg" width="425" height="489" srcset="./src/portfolio/face/face-artboard6-960.jpg 425w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="FACE Electronic Movement Artboard 6 with red and blue lettering and black script" loading="lazy" decoding="async"></div></figure>
+    <figure class="media-cell media-video"><figcaption class="cell-date">Circolo degli Illuminati · Perfume animation</figcaption><div class="cell-thumb"><video class="gallery-video" aria-label="Circolo degli Illuminati · Perfume animation" width="1080" height="1920" muted loop playsinline controls preload="none" poster="./src/portfolio/face/perfume-poster.jpg" data-src="./src/portfolio/face/motion.mp4"></video><noscript><a href="./src/portfolio/face/motion.mp4">Open video</a></noscript></div></figure>
+    <figure class="media-cell"><figcaption class="cell-date">Concalma × FACE · Poster</figcaption><div class="cell-thumb"><img src="./src/portfolio/face/concalma-blue-white-960.jpg" width="960" height="1200" srcset="./src/portfolio/face/concalma-blue-white-480.jpg 480w, ./src/portfolio/face/concalma-blue-white-960.jpg 960w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="Blue and white Concalma and FACE event poster" loading="lazy" decoding="async"></div></figure>
+    <figure class="media-cell media-video"><figcaption class="cell-date">FACE × Mostro · Pop-up reel</figcaption><div class="cell-thumb"><video class="gallery-video" aria-label="Portrait-format social reel with a close view of the Mostro Pop-up charm" width="768" height="1366" muted loop playsinline controls preload="none" poster="./src/portfolio/face/mostro-short-reel-poster.jpg" data-src="./src/portfolio/face/mostro-short-reel.mp4"></video><noscript><a href="./src/portfolio/face/mostro-short-reel.mp4">Open video</a></noscript></div></figure>
+    <figure class="media-cell"><figcaption class="cell-date">FACE × Mostro · Pop-up</figcaption><div class="cell-thumb contain"><img src="./src/portfolio/face/mostro-pop-up-960.jpg" width="960" height="1200" srcset="./src/portfolio/face/mostro-pop-up-480.jpg 480w, ./src/portfolio/face/mostro-pop-up-960.jpg 960w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="Chromed FACE × Mostro charm on a dark blue event graphic" loading="lazy" decoding="async"></div></figure>
+  </div>
+</div>
+</details>
+<details class="project-section" id="slw10">
+<summary class="section-row">
+  <div class="section-left">
+    <div class="section-meta"><div class="meta-left"><span class="thumb-work">Art Direction</span><span class="thumb-studio">w/ Studio Natale</span></div></div>
+    <div class="marquee-wrap">
+      <h2 class="sr-only">SLW10</h2>
+      <div class="marquee-track marquee-with-images" aria-hidden="true"><span class="marquee-cycle"><span class="marquee-word">SLW10</span><span class="marquee-strip"><img src="./src/portfolio/slw10/stage-structure-480.jpg" width="480" height="320" alt="" decoding="async" draggable="false"><img src="./src/portfolio/slw10/slw10-collage-forms-480.jpg" width="480" height="600" alt="" decoding="async" draggable="false"><img src="./src/portfolio/slw10/seth-motion-poster.jpg" width="768" height="960" alt="" decoding="async" draggable="false"><img src="./src/portfolio/slw10/sold-out-composition-480.jpg" width="480" height="600" alt="" decoding="async" draggable="false"><img src="./src/portfolio/slw10/slw10-first-release-480.jpg" width="480" height="600" alt="" decoding="async" draggable="false"><img src="./src/portfolio/slw10/slw10-anniversary-post-poster.jpg" width="768" height="960" alt="" decoding="async" draggable="false"><img src="./src/portfolio/slw10/slw10-forest-audience-480.jpg" width="480" height="270" alt="" decoding="async" draggable="false"><img src="./src/portfolio/slw10/slw10-our-home-480.jpg" width="480" height="600" alt="" decoding="async" draggable="false"><img src="./src/portfolio/slw10/octave-live-post-poster.jpg" width="768" height="960" alt="" decoding="async" draggable="false"><img src="./src/portfolio/slw10/slw10-wood-invaders-480.jpg" width="480" height="853" alt="" decoding="async" draggable="false"><img src="./src/portfolio/slw10/slw10-stage-backlight-480.jpg" width="480" height="270" alt="" decoding="async" draggable="false"><img src="./src/portfolio/slw10/slw10-campaign-post-poster.jpg" width="768" height="960" alt="" decoding="async" draggable="false"><img src="./src/portfolio/slw10/documentation-booth-and-crowd-480.jpg" width="480" height="270" alt="" decoding="async" draggable="false"></span></span></div>
+      <div class="marquee-overlay"><p class="overlay-desc">Visual identity and campaign graphics for SLW10, applied across the line-up, digital formats and live event communication.</p></div>
+    </div>
+  </div>
+  <div class="project-thumb-col">
+    <div class="meta-right"><time class="thumb-date" datetime="2025">2025</time><span class="toggle-btn" aria-hidden="true"></span></div>
+    <div class="thumb-preview thumb-folder">
+  <svg class="project-folder-icon" data-project-mark="slw10" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="slw10-folder-tone" x2="0" y2="1"><stop stop-color="#ceced0"/><stop offset="1" stop-color="#bcbcc0"/></linearGradient>
+      <filter id="slw10-deboss" x="-14%" y="-25%" width="128%" height="160%" color-interpolation-filters="sRGB">
+        <feDropShadow dx="0" dy=".60" stdDeviation=".13" flood-color="#f6f6f8" flood-opacity=".82"/>
+        <feDropShadow dx="0" dy="-.43" stdDeviation=".17" flood-color="#414147" flood-opacity=".55"/>
+      </filter>
+    </defs>
+    <g fill="url(#slw10-folder-tone)"><g><g><path d="M0,17.72v58.43h96V22.51c0-2.64-2.14-4.78-4.78-4.78H0Z"/><path d="M26.77,10.54H4.88C2.19,10.54,0,12.73,0,15.42v2.3h35.41s-6.14-6.15-6.14-6.15c-.66-.66-1.56-1.04-2.5-1.04Z"/></g><rect y="22.62" width="96" height="62.37" rx="4.01" ry="4.01"/></g></g>
+    <g fill="#55555a" filter="url(#slw10-deboss)"><text class="folder-initials" x="48" y="65.5" text-anchor="middle">SW</text></g>
+  </svg>
+</div>
+  </div>
+</summary>
+<div class="project-body">
+  <div class="media-grid" data-pack-gallery>
+    <figure class="media-cell"><figcaption class="cell-date">Stage design in use</figcaption><div class="cell-thumb contain"><img src="./src/portfolio/slw10/stage-structure-1200.jpg" width="1200" height="800" srcset="./src/portfolio/slw10/stage-structure-480.jpg 480w, ./src/portfolio/slw10/stage-structure-1200.jpg 1200w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="Triangular stage structure lit by white graphics above the festival audience" loading="lazy" decoding="async"></div></figure>
+    <figure class="media-cell"><figcaption class="cell-date">SLW10 · Campaign collage</figcaption><div class="cell-thumb"><img src="./src/portfolio/slw10/slw10-collage-forms-1200.jpg" width="1080" height="1350" srcset="./src/portfolio/slw10/slw10-collage-forms-480.jpg 480w, ./src/portfolio/slw10/slw10-collage-forms-1200.jpg 1080w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="Green and violet collaged forms from the original SLW10 carousel" loading="lazy" decoding="async"></div></figure>
+    <figure class="media-cell media-video"><figcaption class="cell-date">Seth Troxler · Artist post</figcaption><div class="cell-thumb"><video class="gallery-video" aria-label="Existing animated Seth Troxler campaign post for SLW10" width="768" height="960" muted loop playsinline controls preload="none" poster="./src/portfolio/slw10/seth-motion-poster.jpg" data-src="./src/portfolio/slw10/seth-motion.mp4"></video><noscript><a href="./src/portfolio/slw10/seth-motion.mp4">Open video</a></noscript></div></figure>
+    <figure class="media-cell"><figcaption class="cell-date">Sold out · Social post</figcaption><div class="cell-thumb"><img src="./src/portfolio/slw10/sold-out-composition-1200.jpg" width="1080" height="1350" srcset="./src/portfolio/slw10/sold-out-composition-480.jpg 480w, ./src/portfolio/slw10/sold-out-composition-1200.jpg 1080w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="Existing sold-out collage from the SLW10 campaign" loading="lazy" decoding="async"></div></figure>
+    <figure class="media-cell"><figcaption class="cell-date">First Release · Social post</figcaption><div class="cell-thumb"><img src="./src/portfolio/slw10/slw10-first-release-1200.jpg" width="1080" height="1350" srcset="./src/portfolio/slw10/slw10-first-release-480.jpg 480w, ./src/portfolio/slw10/slw10-first-release-1200.jpg 1080w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="The original yellow and black first-release post for SLW10" loading="lazy" decoding="async"></div></figure>
+    <figure class="media-cell media-video"><figcaption class="cell-date">SLW10 · Anniversary post</figcaption><div class="cell-thumb"><video class="gallery-video" aria-label="Original anniversary post with the animated San Lorenzo in Da Wood graphics" width="768" height="960" muted loop playsinline controls preload="none" poster="./src/portfolio/slw10/slw10-anniversary-post-poster.jpg" data-src="./src/portfolio/slw10/slw10-anniversary-post.mp4"></video><noscript><a href="./src/portfolio/slw10/slw10-anniversary-post.mp4">Open video</a></noscript></div></figure>
+    <figure class="media-cell"><figcaption class="cell-date">Festival in the woods</figcaption><div class="cell-thumb photo"><img src="./src/portfolio/slw10/slw10-forest-audience-1200.jpg" width="1200" height="675" srcset="./src/portfolio/slw10/slw10-forest-audience-480.jpg 480w, ./src/portfolio/slw10/slw10-forest-audience-1200.jpg 1200w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="A view of festival visitors in the woods in daylight" loading="lazy" decoding="async"></div></figure>
+    <figure class="media-cell"><figcaption class="cell-date">Our Home · Social post</figcaption><div class="cell-thumb"><img src="./src/portfolio/slw10/slw10-our-home-1200.jpg" width="1080" height="1350" srcset="./src/portfolio/slw10/slw10-our-home-480.jpg 480w, ./src/portfolio/slw10/slw10-our-home-1200.jpg 1080w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="Violet composition from the original San Lorenzo in Da Wood carousel" loading="lazy" decoding="async"></div></figure>
+    <figure class="media-cell media-video"><figcaption class="cell-date">Octave One · Live post</figcaption><div class="cell-thumb"><video class="gallery-video" aria-label="Existing SLW10 post combining Octave One live footage and campaign graphics" width="768" height="960" muted loop playsinline controls preload="none" poster="./src/portfolio/slw10/octave-live-post-poster.jpg" data-src="./src/portfolio/slw10/octave-live-post.mp4"></video><noscript><a href="./src/portfolio/slw10/octave-live-post.mp4">Open video</a></noscript></div></figure>
+    <figure class="media-cell"><figcaption class="cell-date">Wood Invaders · Social post</figcaption><div class="cell-thumb"><img src="./src/portfolio/slw10/slw10-wood-invaders-1200.jpg" width="1200" height="2133" srcset="./src/portfolio/slw10/slw10-wood-invaders-480.jpg 480w, ./src/portfolio/slw10/slw10-wood-invaders-1200.jpg 1200w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="Original red and silver Wood Invaders artwork for SLW10" loading="lazy" decoding="async"></div></figure>
+    <figure class="media-cell"><figcaption class="cell-date">Stage backlight</figcaption><div class="cell-thumb photo"><img src="./src/portfolio/slw10/slw10-stage-backlight-1200.jpg" width="1200" height="675" srcset="./src/portfolio/slw10/slw10-stage-backlight-480.jpg 480w, ./src/portfolio/slw10/slw10-stage-backlight-1200.jpg 1200w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="Orange lights behind a performer on the outdoor stage at SLW10" loading="lazy" decoding="async"></div></figure>
+    <figure class="media-cell media-video"><figcaption class="cell-date">SLW10 · Social campaign</figcaption><div class="cell-thumb"><video class="gallery-video" aria-label="Original animated social post with a grid of the festival campaign designs" width="768" height="960" muted loop playsinline controls preload="none" poster="./src/portfolio/slw10/slw10-campaign-post-poster.jpg" data-src="./src/portfolio/slw10/slw10-campaign-post.mp4"></video><noscript><a href="./src/portfolio/slw10/slw10-campaign-post.mp4">Open video</a></noscript></div></figure>
+    <figure class="media-cell"><figcaption class="cell-date">Booth and crowd</figcaption><div class="cell-thumb photo"><img src="./src/portfolio/slw10/documentation-booth-and-crowd-1200.jpg" width="1200" height="675" srcset="./src/portfolio/slw10/documentation-booth-and-crowd-480.jpg 480w, ./src/portfolio/slw10/documentation-booth-and-crowd-1200.jpg 1200w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="View from behind the DJ booth toward the audience at night" loading="lazy" decoding="async"></div></figure>
+  </div>
+</div>
+</details>
+<div class="portfolio-extras">
+<section class="other-work" aria-labelledby="other-work-title"><div class="other-work-heading"><h2 id="other-work-title">Archive</h2><button class="other-work-toggle" type="button" aria-label="Archive" aria-expanded="false" aria-controls="other-work-more" hidden><span class="toggle-btn" aria-hidden="true"></span></button></div>
+<div class="other-work-columns" aria-hidden="true"><span>Project</span><span>Service</span><span>Year</span></div><ul class="other-work-list">
+    <li class="other-work-row"><span class="other-work-name">CRUDE 7 Years</span><span class="other-work-service">Poster Design</span><time datetime="2026">2026</time><img class="other-work-preview" src="./src/portfolio/other-work/crude-480.jpg" alt="" decoding="async" loading="lazy"></li>
+    <li class="other-work-row" id="quantum-type"><span class="other-work-name"><a href="./quantum-tool/index.html">Quantum Type <span class="other-work-lab">Lab ↗</span></a></span><span class="other-work-service">Type Design &amp; Editorial</span><time datetime="2026">2026</time><img class="other-work-preview" src="./src/portfolio/quantum-type/documentation-cover-in-hand-480.jpg" alt="" decoding="async" loading="lazy"></li>
+    <li class="other-work-row"><span class="other-work-name">Apicoltura Ferraro</span><span class="other-work-service">Packaging &amp; Graphic Design</span><time datetime="2026">2026</time><img class="other-work-preview" src="./src/portfolio/ferraro/identity-03-480.jpg" alt="" decoding="async" loading="lazy"></li>
+    <li class="other-work-row" id="alchemia-formae"><span class="other-work-name">Alchemia Formae</span><span class="other-work-service">Art Direction &amp; Editorial</span><time datetime="2025">2025</time><img class="other-work-preview other-work-preview-mono" src="./src/portfolio/alchemia-formae/complete-book-480.jpg" alt="" decoding="async" loading="lazy"></li>
+    <li class="other-work-row"><span class="other-work-name">Festa della Musica · Palazzo Farnese</span><span class="other-work-service">Brand Strategy · w/ Studio Natale</span><time datetime="2025">2025</time><img class="other-work-preview" src="./src/portfolio/other-work/farnese-outdoor-480.jpg" alt="" decoding="async" loading="lazy"></li>
+    <li class="other-work-row"><span class="other-work-name">Pleasure Overload · Nodes 25</span><span class="other-work-service">Editorial Design · w/ Studio Natale</span><time datetime="2025">2025</time><img class="other-work-preview" src="./src/portfolio/other-work/nodes-480.jpg" alt="" decoding="async" loading="lazy"></li>
+    <li class="other-work-row"><span class="other-work-name">The Aesthetics of Why</span><span class="other-work-service">Poster Design</span><time datetime="2025">2025</time><img class="other-work-preview" src="./src/portfolio/other-work/metahuman-480.jpg" alt="" decoding="async" loading="lazy"></li>
+    <li class="other-work-row"><span class="other-work-name">Fiorano</span><span class="other-work-service">Dynamic Identity</span><time datetime="2024">2024</time><img class="other-work-preview" src="./src/portfolio/fiorano/stationery-480.jpg" alt="" decoding="async" loading="lazy"></li>
+    <li class="other-work-row"><span class="other-work-name">Novae</span><span class="other-work-service">Editorial Design</span><time datetime="2023">2023</time><img class="other-work-preview" src="./src/portfolio/other-work/novae-480.jpg" alt="" decoding="async" loading="lazy"></li>
+    <li class="other-work-row other-work-fade-70"><span class="other-work-name">WET Catalogue</span><span class="other-work-service">Editorial Design</span><time datetime="2023">2023</time><img class="other-work-preview" src="./src/portfolio/other-work/wet-480.jpg" alt="" decoding="async" loading="lazy"></li>
+    <li class="other-work-row other-work-fade-50"><span class="other-work-name">Santorimedio</span><span class="other-work-service">Brand Identity</span><time datetime="2023">2023</time><img class="other-work-preview" src="./src/portfolio/other-work/santorimedio-480.jpg" alt="" decoding="async" loading="lazy"></li>
+    <li class="other-work-row other-work-fade-20"><span class="other-work-name">NOIA Magazine 03</span><span class="other-work-service">Diptych Design</span><time datetime="2023">2023</time><img class="other-work-preview" src="./src/portfolio/other-work/noia-480.jpg" alt="" decoding="async" loading="lazy"></li>
+</ul>
+<ul id="other-work-more" class="other-work-list other-work-extension" aria-label="More projects">
+    <li class="other-work-row"><span class="other-work-name">Wave Folder</span><span class="other-work-service">Interview &amp; Visual</span><time datetime="2025">2025</time></li>
+    <li class="other-work-row"><span class="other-work-name">Mino</span><span class="other-work-service">Logo Design</span><time datetime="2025">2025</time><img class="other-work-preview" src="./src/portfolio/other-work/mino-alt-480.jpg" alt="" decoding="async" loading="lazy"></li>
+    <li class="other-work-row"><span class="other-work-name">Volley Lago</span><span class="other-work-service">Poster Design</span><time datetime="2025">2025</time><img class="other-work-preview" src="./src/portfolio/other-work/volley-lago-480.jpg" alt="" decoding="async" loading="lazy"></li>
+    <li class="other-work-row"><span class="other-work-name">55 minuti di design</span><span class="other-work-service">Art Direction &amp; Tutoring</span><time datetime="2024">2024</time></li>
+    <li class="other-work-row"><span class="other-work-name">Principio Braguglia</span><span class="other-work-service">Brand Identity Concept</span><time datetime="2022">2022</time><img class="other-work-preview" src="./src/portfolio/other-work/principio-braguglia-480.jpg" alt="" decoding="async" loading="lazy"></li>
+    <li class="other-work-row"><span class="other-work-name">Purity · RIPARTIRE</span><span class="other-work-service">Photography</span><time datetime="2022">2022</time><img class="other-work-preview" src="./src/portfolio/other-work/purity-480.jpg" alt="" decoding="async" loading="lazy"></li>
+    <li class="other-work-row"><span class="other-work-name">Cantine Storiche di Marino</span><span class="other-work-service">Brand Identity Concept &amp; Photography</span><time datetime="2021">2021</time><img class="other-work-preview" src="./src/portfolio/other-work/cantine-storiche-480.jpg" alt="" decoding="async" loading="lazy"></li>
+    <li class="other-work-row"><span class="other-work-name">Nann&igrave; Enogastroteca</span><span class="other-work-service">Brand Identity Concept</span><time datetime="2021">2021</time><img class="other-work-preview" src="./src/portfolio/other-work/nanni-enogastroteca-480.jpg" alt="" decoding="async" loading="lazy"></li>
+    <li class="other-work-row"><span class="other-work-name">Architecture Student Portfolio</span><span class="other-work-service">Editorial Layout</span><time datetime="2021">2021</time></li>
+    <li class="other-work-row"><span class="other-work-name">Emovere</span><span class="other-work-service">Photography</span><span aria-label="Year not documented">&mdash;</span><img class="other-work-preview" src="./src/portfolio/other-work/emovere-480.jpg" alt="" decoding="async" loading="lazy"></li>
+    <li class="other-work-row"><span class="other-work-name">Astra</span><span class="other-work-service">Photography</span><span aria-label="Year not documented">&mdash;</span><img class="other-work-preview" src="./src/portfolio/other-work/astra-480.jpg" alt="" decoding="async" loading="lazy"></li>
+    <li class="other-work-row"><span class="other-work-name">Void</span><span class="other-work-service">Photography</span><span aria-label="Year not documented">&mdash;</span><img class="other-work-preview" src="./src/portfolio/other-work/void-480.jpg" alt="" decoding="async" loading="lazy"></li>
+</ul></section>
+<details class="project-section" id="archive">
+<summary class="section-row" aria-label="Archive gallery"><div class="section-left"><div class="section-meta"><div class="meta-left"></div></div><div class="marquee-wrap"><div class="marquee-track marquee-with-images" aria-hidden="true"><span class="marquee-cycle"><span class="marquee-strip"><img src="./src/portfolio/archive/scan-sheet-480.jpg" width="480" height="600" alt="" decoding="async" draggable="false"><img src="./src/portfolio/archive/bad-karma-480.jpg" width="480" height="600" alt="" decoding="async" draggable="false"><img src="./src/portfolio/archive/ornamental-symbols-480.jpg" width="480" height="600" alt="" decoding="async" draggable="false"><img src="./src/portfolio/archive/metal-relief-480.jpg" width="480" height="600" alt="" decoding="async" draggable="false"><img src="./src/portfolio/archive/ink-layout-480.jpg" width="480" height="600" alt="" decoding="async" draggable="false"><img src="./src/portfolio/archive/letter-study-480.jpg" width="480" height="600" alt="" decoding="async" draggable="false"><img src="./src/portfolio/archive/metal-surface-480.jpg" width="480" height="600" alt="" decoding="async" draggable="false"><img src="./src/portfolio/archive/letterpress-480.jpg" width="480" height="600" alt="" decoding="async" draggable="false"><img src="./src/portfolio/archive/hello-world-480.jpg" width="480" height="679" alt="" decoding="async" draggable="false"><img src="./src/portfolio/archive/deconstructed-type-480.jpg" width="480" height="679" alt="" decoding="async" draggable="false"><img src="./src/portfolio/archive/ink-glyph-pair-480.jpg" width="480" height="600" alt="" decoding="async" draggable="false"><img src="./src/portfolio/archive/ink-glyph-480.jpg" width="480" height="600" alt="" decoding="async" draggable="false"><img src="./src/portfolio/archive/space-explore-480.jpg" width="480" height="600" alt="" decoding="async" draggable="false"><img src="./src/portfolio/archive/symmetric-form-480.jpg" width="480" height="600" alt="" decoding="async" draggable="false"><img src="./src/portfolio/archive/ornament-study-480.jpg" width="480" height="600" alt="" decoding="async" draggable="false"></span></span></div></div></div>
+<div class="project-thumb-col"><div class="meta-right"><span class="toggle-btn" aria-hidden="true"></span></div><div class="thumb-preview thumb-folder">
+<svg class="project-folder-icon" data-project-mark="archive" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="archive-folder-tone" x2="0" y2="1"><stop stop-color="#ceced0"/><stop offset="1" stop-color="#bcbcc0"/></linearGradient>
+      <filter id="archive-deboss" x="-14%" y="-25%" width="128%" height="160%" color-interpolation-filters="sRGB">
+        <feDropShadow dx="0" dy=".60" stdDeviation=".13" flood-color="#f6f6f8" flood-opacity=".82"/>
+        <feDropShadow dx="0" dy="-.43" stdDeviation=".17" flood-color="#414147" flood-opacity=".55"/>
+      </filter>
+    </defs>
+    <g fill="url(#archive-folder-tone)"><g><g><path d="M0,17.72v58.43h96V22.51c0-2.64-2.14-4.78-4.78-4.78H0Z"/><path d="M26.77,10.54H4.88C2.19,10.54,0,12.73,0,15.42v2.3h35.41s-6.14-6.15-6.14-6.15c-.66-.66-1.56-1.04-2.5-1.04Z"/></g><rect y="22.62" width="96" height="62.37" rx="4.01" ry="4.01"/></g></g>
+    <g fill="#55555a" filter="url(#archive-deboss)"><text class="folder-initials" x="48" y="65.5" text-anchor="middle">A</text></g>
+  </svg></div></div></summary>
+<div class="project-body"><p class="archive-description">Monochrome posters, lettering, scans and object studies.</p><div class="media-grid" data-pack-gallery>
+    <figure class="media-cell"><figcaption class="cell-date">Scan studies</figcaption><div class="cell-thumb"><img src="./src/portfolio/archive/scan-sheet-1200.jpg" width="1200" height="1500" srcset="./src/portfolio/archive/scan-sheet-480.jpg 480w, ./src/portfolio/archive/scan-sheet-1200.jpg 1200w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="A contact sheet of monochrome symbols and scanned experiments" loading="lazy" decoding="async"></div></figure>
+    <figure class="media-cell"><figcaption class="cell-date">Bad Karma</figcaption><div class="cell-thumb"><img src="./src/portfolio/archive/bad-karma-1200.jpg" width="1080" height="1350" srcset="./src/portfolio/archive/bad-karma-480.jpg 480w, ./src/portfolio/archive/bad-karma-1200.jpg 1080w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="Monochrome Bad Karma poster with lettering and a textured graphic composition" loading="lazy" decoding="async"></div></figure>
+    <figure class="media-cell"><figcaption class="cell-date">Ornamental symbols</figcaption><div class="cell-thumb"><img src="./src/portfolio/archive/ornamental-symbols-1200.jpg" width="1080" height="1350" srcset="./src/portfolio/archive/ornamental-symbols-480.jpg 480w, ./src/portfolio/archive/ornamental-symbols-1200.jpg 1080w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="Black ornamental emblems with fine outlines on white" loading="lazy" decoding="async"></div></figure>
+    <figure class="media-cell"><figcaption class="cell-date">Metal relief</figcaption><div class="cell-thumb"><img src="./src/portfolio/archive/metal-relief-1200.jpg" width="1080" height="1350" srcset="./src/portfolio/archive/metal-relief-480.jpg 480w, ./src/portfolio/archive/metal-relief-1200.jpg 1080w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="Sculptural metallic panel on a dark background" loading="lazy" decoding="async"></div></figure>
+    <figure class="media-cell"><figcaption class="cell-date">Ink composition</figcaption><div class="cell-thumb"><img src="./src/portfolio/archive/ink-layout-1200.jpg" width="1080" height="1350" srcset="./src/portfolio/archive/ink-layout-480.jpg 480w, ./src/portfolio/archive/ink-layout-1200.jpg 1080w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="Tall black organic form and dense typographic layout on white paper" loading="lazy" decoding="async"></div></figure>
+    <figure class="media-cell"><figcaption class="cell-date">Letter study</figcaption><div class="cell-thumb"><img src="./src/portfolio/archive/letter-study-1200.jpg" width="1080" height="1350" srcset="./src/portfolio/archive/letter-study-480.jpg 480w, ./src/portfolio/archive/letter-study-1200.jpg 1080w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="Large inked black letterforms on white paper" loading="lazy" decoding="async"></div></figure>
+    <figure class="media-cell"><figcaption class="cell-date">Metal surface study</figcaption><div class="cell-thumb"><img src="./src/portfolio/archive/metal-surface-1200.jpg" width="1080" height="1350" srcset="./src/portfolio/archive/metal-surface-480.jpg 480w, ./src/portfolio/archive/metal-surface-1200.jpg 1080w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="Close-up abstract study of a monochrome metallic surface" loading="lazy" decoding="async"></div></figure>
+    <figure class="media-cell"><figcaption class="cell-date">Type / Print</figcaption><div class="cell-thumb"><img src="./src/portfolio/archive/letterpress-1200.jpg" width="1080" height="1350" srcset="./src/portfolio/archive/letterpress-480.jpg 480w, ./src/portfolio/archive/letterpress-1200.jpg 1080w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="A worn black-and-white sheet of experimental lettering" loading="lazy" decoding="async"></div></figure>
+    <figure class="media-cell"><figcaption class="cell-date">Hello World</figcaption><div class="cell-thumb"><img src="./src/portfolio/archive/hello-world-1200.jpg" width="1200" height="1697" srcset="./src/portfolio/archive/hello-world-480.jpg 480w, ./src/portfolio/archive/hello-world-1200.jpg 1200w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="A black-and-white poster made of layered lettering and linework" loading="lazy" decoding="async"></div></figure>
+    <figure class="media-cell"><figcaption class="cell-date">Dekostetica</figcaption><div class="cell-thumb"><img src="./src/portfolio/archive/deconstructed-type-1200.jpg" width="1200" height="1697" srcset="./src/portfolio/archive/deconstructed-type-480.jpg 480w, ./src/portfolio/archive/deconstructed-type-1200.jpg 1200w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="A silver typographic poster" loading="lazy" decoding="async"></div></figure>
+    <figure class="media-cell"><figcaption class="cell-date">Ink glyph pair</figcaption><div class="cell-thumb"><img src="./src/portfolio/archive/ink-glyph-pair-1200.jpg" width="1200" height="1500" srcset="./src/portfolio/archive/ink-glyph-pair-480.jpg 480w, ./src/portfolio/archive/ink-glyph-pair-1200.jpg 1200w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="Two grainy black letterforms on white paper" loading="lazy" decoding="async"></div></figure>
+    <figure class="media-cell"><figcaption class="cell-date">Ink glyph</figcaption><div class="cell-thumb"><img src="./src/portfolio/archive/ink-glyph-1200.jpg" width="1200" height="1500" srcset="./src/portfolio/archive/ink-glyph-480.jpg 480w, ./src/portfolio/archive/ink-glyph-1200.jpg 1200w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="Single inked black letterform on white paper" loading="lazy" decoding="async"></div></figure>
+    <figure class="media-cell"><figcaption class="cell-date">Space Explore</figcaption><div class="cell-thumb"><img src="./src/portfolio/archive/space-explore-1200.jpg" width="1200" height="1500" srcset="./src/portfolio/archive/space-explore-480.jpg 480w, ./src/portfolio/archive/space-explore-1200.jpg 1200w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="Monochrome scanned sheet of experimental lettering" loading="lazy" decoding="async"></div></figure>
+    <figure class="media-cell"><figcaption class="cell-date">Symmetric form</figcaption><div class="cell-thumb"><img src="./src/portfolio/archive/symmetric-form-1200.jpg" width="1200" height="1500" srcset="./src/portfolio/archive/symmetric-form-480.jpg 480w, ./src/portfolio/archive/symmetric-form-1200.jpg 1200w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="Fine black ornamental strokes on white" loading="lazy" decoding="async"></div></figure>
+    <figure class="media-cell"><figcaption class="cell-date">Ornament study</figcaption><div class="cell-thumb"><img src="./src/portfolio/archive/ornament-study-1200.jpg" width="1200" height="1500" srcset="./src/portfolio/archive/ornament-study-480.jpg 480w, ./src/portfolio/archive/ornament-study-1200.jpg 1200w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, (max-width: 1599px) 33vw, 20vw" alt="Grey symmetrical emblem on a light ground" loading="lazy" decoding="async"></div></figure>
+</div><p class="archive-instagram"><a href="https://instagram.com/matteo.batocchi" target="_blank" rel="noopener noreferrer">More on Instagram <span aria-hidden="true">↗</span></a></p></div>
+</details>
+</div>
+</main>
+  <footer class="site-footer">
+    <a class="footer-link" href="https://instagram.com/matteo.batocchi" target="_blank" rel="noopener noreferrer">IG</a>
+    <a class="footer-link" href="https://it.linkedin.com/in/matteo-batocchi-95894422b" target="_blank" rel="noopener noreferrer">LK</a>
+    <a class="footer-link" href="mailto:batocchim@gmail.com">MAIL</a>
+    <a class="voyager-readout footer-telemetry" href="https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/" title="Voyager 2: estimated geocentric RA, DEC and distance from NASA/JPL Horizons" target="_blank" rel="noopener noreferrer"><span class="voyager-code">VGR2</span><span id="voyagerCoordinates" class="voyager-coordinates"></span></a>
+  </footer>
+  <script type="application/json" id="voyagerData">{"epoch":"2026-12-01T00:00:00Z","coordinates":[[302.588843440,-59.511576077,145.181004998583],
+[302.597795659,-59.507974430,145.198655317346],
+[302.606924296,-59.504405261,145.216127600440],
+[302.616226878,-59.500869846,145.233418793069],
+[302.625700819,-59.497369462,145.250525898363],
+[302.635343426,-59.493905382,145.267445990369],
+[302.645151900,-59.490478872,145.284176224411],
+[302.655123348,-59.487091187,145.300713845525],
+[302.665254787,-59.483743565,145.317056195327],
+[302.675543151,-59.480437227,145.333200717351],
+[302.685985301,-59.477173374,145.349144960857],
+[302.696578031,-59.473953184,145.364886583179],
+[302.707318078,-59.470777812,145.380423350916],
+[302.718202126,-59.467648385,145.395753140402],
+[302.729226815,-59.464566004,145.410873938020],
+[302.740388746,-59.461531741,145.425783840799],
+[302.751684491,-59.458546640,145.440481057441],
+[302.763110597,-59.455611711,145.454963909397],
+[302.774663601,-59.452727930,145.469230830824],
+[302.786340045,-59.449896237,145.483280365321],
+[302.798136490,-59.447117536,145.497111156471],
+[302.810049542,-59.444392695,145.510721929180],
+[302.822075864,-59.441722554,145.524111460553],
+[302.834212184,-59.439107933,145.537278543076],
+[302.846455284,-59.436549643,145.550221948169],
+[302.858801974,-59.434048507,145.562940401192],
+[302.871249054,-59.431605358,145.575432576382],
+[302.883793272,-59.429221052,145.587697112618],
+[302.896431297,-59.426896460,145.599732643063],
+[302.909159704,-59.424632462,145.611537828715],
+[302.921974969,-59.422429937,145.623111387942],
+[302.934873474,-59.420289762,145.634452118476],
+[302.947851516,-59.418212798,145.645558911932],
+[302.960905317,-59.416199890,145.656430762737],
+[302.974031033,-59.414251863,145.667066773639],
+[302.987224762,-59.412369520,145.677466159502],
+[303.000482548,-59.410553637,145.687628250395],
+[303.013800392,-59.408804964,145.697552494376],
+[303.027174257,-59.407124222,145.707238459938],
+[303.040600074,-59.405512101,145.716685837858],
+[303.054073751,-59.403969258,145.725894442207],
+[303.067591182,-59.402496315,145.734864210369],
+[303.081148253,-59.401093860,145.743595202118],
+[303.094740853,-59.399762441,145.752087597901],
+[303.108364879,-59.398502572,145.760341696458],
+[303.122016251,-59.397314726,145.768357911619],
+[303.135690918,-59.396199336,145.776136767667],
+[303.149384873,-59.395156797,145.783678891944],
+[303.163094167,-59.394187464,145.790985002801],
+[303.176814924,-59.393291655,145.798055890826],
+[303.190543353,-59.392469658,145.804892392339],
+[303.204275752,-59.391721740,145.811495356891],
+[303.218008494,-59.391048156,145.817865614736],
+[303.231738009,-59.390449167,145.824003953537],
+[303.245460740,-59.389925044,145.829911113057],
+[303.259173106,-59.389476073,145.835587800657],
+[303.272871473,-59.389102551,145.841034722398],
+[303.286552134,-59.388804783,145.846252619529],
+[303.300211311,-59.388583067,145.851242300842],
+[303.313845162,-59.388437686,145.856004665790],
+[303.327449791,-59.388368906,145.860540717971],
+[303.341021265,-59.388376967,145.864851571264],
+[303.354555624,-59.388462081,145.868938451579],
+[303.368048887,-59.388624432,145.872802696731],
+[303.381497063,-59.388864174,145.876445756034],
+[303.394896158,-59.389181429,145.879869190408],
+[303.408242173,-59.389576286,145.883074673116],
+[303.421531121,-59.390048799,145.886063990798],
+[303.434759024,-59.390598986,145.888839044216],
+[303.447921930,-59.391226829,145.891401848024],
+[303.461015916,-59.391932268,145.893754528977],
+[303.474037101,-59.392715206,145.895899322196],
+[303.486981659,-59.393575501,145.897838565351],
+[303.499845825,-59.394512975,145.899574690729],
+[303.512625908,-59.395527408,145.901110215103],
+[303.525318303,-59.396618543,145.902447727062],
+[303.537919498,-59.397786088,145.903589871196],
+[303.550426083,-59.399029718,145.904539328445],
+[303.562834756,-59.400349088,145.905298792593],
+[303.575142318,-59.401743833,145.905870944441],
+[303.587345660,-59.403213584,145.906258427633],
+[303.599441744,-59.404757973,145.906463832260],
+[303.611427565,-59.406376647,145.906489692410],
+[303.623300119,-59.408069264,145.906338500503],
+[303.635056377,-59.409835493,145.906012735483],
+[303.646693265,-59.411675010,145.905514897179],
+[303.658207664,-59.413587483,145.904847538079],
+[303.669596417,-59.415572566,145.904013286714],
+[303.680856345,-59.417629895,145.903014861044],
+[303.691984262,-59.419759077,145.901855073539],
+[303.702976983,-59.421959693,145.900536830973],
+[303.713831339,-59.424231293,145.899063131802],
+[303.724544183,-59.426573401,145.897437063233],
+[303.735112396,-59.428985505,145.895661799144],
+[303.745532889,-59.431467065,145.893740599263],
+[303.755802611,-59.434017508,145.891676809383],
+[303.765918555,-59.436636228,145.889473861934],
+[303.775877764,-59.439322582,145.887135275871],
+[303.785677345,-59.442075889,145.884664654700],
+[303.795314475,-59.444895433,145.882065681550],
+[303.804786423,-59.447780457,145.879342110556],
+[303.814090551,-59.450730169,145.876497754422],
+[303.823224333,-59.453743741,145.873536468569],
+[303.832185363,-59.456820316,145.870462132725],
+[303.840971352,-59.459959011,145.867278630944],
+[303.849580136,-59.463158926,145.863989831032],
+[303.858009668,-59.466419146,145.860599564501],
+[303.866258009,-59.469738754,145.857111608587],
+[303.874323308,-59.473116838,145.853529672667],
+[303.882203782,-59.476552493,145.849857392078],
+[303.889897689,-59.480044832,145.846098332092],
+[303.897403300,-59.483592982,145.842256003117],
+[303.904718878,-59.487196082,145.838333885186],
+[303.911842663,-59.490853280,145.834335456941],
+[303.918772874,-59.494563719,145.830264223120],
+[303.925507713,-59.498326535,145.826123735777],
+[303.932045380,-59.502140846,145.821917607123],
+[303.938384086,-59.506005752,145.817649514605],
+[303.944522064,-59.509920326,145.813323200443],
+[303.950457585,-59.513883619,145.808942468247],
+[303.956188961,-59.517894658,145.804511178917],
+[303.961714552,-59.521952441,145.800033247273],
+[303.967032769,-59.526055946,145.795512640122],
+[303.972142080,-59.530204121,145.790953375770],
+[303.977041015,-59.534395889,145.786359524428],
+[303.981728174,-59.538630143,145.781735208378],
+[303.986202233,-59.542905747,145.777084600334],
+[303.990461966,-59.547221532,145.772411918210],
+[303.994506249,-59.551576297,145.767721414783],
+[303.998334083,-59.555968813,145.763017361562],
+[304.001944601,-59.560397827,145.758304027572],
+[304.005337073,-59.564862064,145.753585655147],
+[304.008510908,-59.569360240,145.748866435757],
+[304.011465644,-59.573891069,145.744150488909],
+[304.014200932,-59.578453269,145.739441846402],
+[304.016716520,-59.583045572,145.734744443206],
+[304.019012228,-59.587666724,145.730062115416],
+[304.021087930,-59.592315494,145.725398605276],
+[304.022943526,-59.596990673,145.720757572933],
+[304.024578932,-59.601691071,145.716142614045],
+[304.025994056,-59.606415514,145.711557281477],
+[304.027188799,-59.611162837,145.707005108392],
+[304.028163052,-59.615931881,145.702489629581],
+[304.028916703,-59.620721484,145.698014398306],
+[304.029449647,-59.625530474,145.693582997114],
+[304.029761798,-59.630357667,145.689199042644],
+[304.029853105,-59.635201864,145.684866185633],
+[304.029723556,-59.640061852,145.680588107973],
+[304.029373191,-59.644936397,145.676368518640],
+[304.028802104,-59.649824253,145.672211149948],
+[304.028010449,-59.654724156,145.668119754975],
+[304.026998444,-59.659634823,145.664098106464],
+[304.025766375,-59.664554956,145.660149996819],
+[304.024314602,-59.669483236,145.656279238243],
+[304.022643571,-59.674418324,145.652489661358],
+[304.020753826,-59.679358858,145.648785110125],
+[304.018646026,-59.684303454,145.645169430812],
+[304.016320958,-59.689250710,145.641646453538],
+[304.013779552,-59.694199209,145.638219966835],
+[304.011022886,-59.699147529,145.634893688280],
+[304.008052173,-59.704094253,145.631671236364],
+[304.004868752,-59.709037979,145.628556109140],
+[304.001474058,-59.713977330,145.625551673373],
+[303.997869597,-59.718910958,145.622661164921],
+[303.994056919,-59.723837547,145.619887698419],
+[303.990037600,-59.728755813,145.617234283149],
+[303.985813219,-59.733664499,145.614703842066],
+[303.981385354,-59.738562376,145.612299231765],
+[303.976755572,-59.743448233,145.610023261877],
+[303.971925432,-59.748320874,145.607878712816],
+[303.966896482,-59.753179112,145.605868350898],
+[303.961670273,-59.758021767,145.603994940018],
+[303.956248362,-59.762847654,145.602261249364],
+[303.950632327,-59.767655590,145.600670057137],
+[303.944823774,-59.772444382,145.599224150838],
+[303.938824346,-59.777212834,145.597926325119],
+[303.932635733,-59.781959740,145.596779378381],
+[303.926259676,-59.786683888,145.595786109226],
+[303.919697969,-59.791384059,145.594949313616],
+[303.912952469,-59.796059027,145.594271783105],
+[303.906025094,-59.800707558,145.593756304055],
+[303.898917834,-59.805328407,145.593405657079],
+[303.891632757,-59.809920320,145.593222615248],
+[303.884172025,-59.814482033,145.593209938903],
+[303.876537907,-59.819012268,145.593370364470],
+[303.868732794,-59.823509741,145.593706585186],
+[303.860759214,-59.827973164,145.594221223535],
+[303.852619834,-59.832401259,145.594916798609],
+[303.844317447,-59.836792768,145.595795695054],
+[303.835854950,-59.841146463,145.596860141615],
+[303.827235309,-59.845461161,145.598112204862],
+[303.818461527,-59.849735720,145.599553798579],
+[303.809536610,-59.853969047,145.601186704441],
+[303.800463551,-59.858160088,145.603012597629],
+[303.791245319,-59.862307823,145.605033071929],
+[303.781884854,-59.866411264,145.607249661265],
+[303.772385070,-59.870469444,145.609663856773],
+[303.762748859,-59.874481415,145.612277119758],
+[303.752979100,-59.878446243,145.615090891278],
+[303.743078660,-59.882363003,145.618106598949],
+[303.733050408,-59.886230779,145.621325661332],
+[303.722897221,-59.890048657,145.624749490087],
+[303.712621992,-59.893815728,145.628379490132],
+[303.702227638,-59.897531085,145.632217058151],
+[303.691717106,-59.901193820,145.636263579996],
+[303.681093380,-59.904803028,145.640520427596],
+[303.670359483,-59.908357805,145.644988955974],
+[303.659518487,-59.911857246,145.649670500740],
+[303.648573512,-59.915300447,145.654566376087],
+[303.637527734,-59.918686506,145.659677872798],
+[303.626384396,-59.922014516,145.665006255124],
+[303.615146815,-59.925283573,145.670552754693],
+[303.603818397,-59.928492769,145.676318559064],
+[303.592402653,-59.931641200,145.682304792729],
+[303.580903205,-59.934727972,145.688512489907],
+[303.569323794,-59.937752209,145.694942561791],
+[303.557668258,-59.940713068,145.701595765125],
+[303.545940510,-59.943609750,145.708472681405],
+[303.534144496,-59.946441511,145.715573714101],
+[303.522284153,-59.949207663,145.722899104949],
+[303.510363380,-59.951907575,145.730448963440],
+[303.498386020,-59.954540658,145.738223300401],
+[303.486355852,-59.957106366,145.746222057930],
+[303.474276597,-59.959604182,145.754445131905],
+[303.462151926,-59.962033613,145.762892386800],
+[303.449985466,-59.964394185,145.771563664498],
+[303.437780814,-59.966685440,145.780458789179],
+[303.425541541,-59.968906933,145.789577569953],
+[303.413271202,-59.971058231,145.798919802242],
+[303.400973339,-59.973138910,145.808485268330],
+[303.388651490,-59.975148555,145.818273737170],
+[303.376309197,-59.977086755,145.828284963368],
+[303.363950007,-59.978953111,145.838518685349],
+[303.351577482,-59.980747226,145.848974622802],
+[303.339195202,-59.982468708,145.859652473605],
+[303.326806774,-59.984117175,145.870551910464],
+[303.314415833,-59.985692247,145.881672577320],
+[303.302026049,-59.987193550,145.893014085259],
+[303.289641137,-59.988620717,145.904576007186],
+[303.277264864,-59.989973386,145.916357869947],
+[303.264901059,-59.991251205,145.928359142123],
+[303.252553625,-59.992453830,145.940579215807],
+[303.240226543,-59.993580938,145.953017381765],
+[303.227923872,-59.994632233,145.965672800093],
+[303.215649734,-59.995607458,145.978544472217],
+[303.203408282,-59.996506408,145.991631222989],
+[303.191203658,-59.997328939,146.004931700726],
+[303.179039958,-59.998074967,146.018444397284],
+[303.166921190,-59.998744466,146.032167682556],
+[303.154851265,-59.999337459,146.046099843093],
+[303.142833994,-59.999854008,146.060239115475],
+[303.130873093,-60.000294200,146.074583709614],
+[303.118972201,-60.000658147,146.089131821930],
+[303.107134891,-60.000945976,146.103881640975],
+[303.095364679,-60.001157829,146.118831348637],
+[303.083665038,-60.001293858,146.133979119430],
+[303.072039399,-60.001354231,146.149323119391],
+[303.060491162,-60.001339120,146.164861505210],
+[303.049023694,-60.001248712,146.180592423662],
+[303.037640341,-60.001083198,146.196514010990],
+[303.026344431,-60.000842779,146.212624391836],
+[303.015139279,-60.000527661,146.228921677300],
+[303.004028194,-60.000138057,146.245403961876],
+[302.993014486,-59.999674186,146.262069319194],
+[302.982101472,-59.999136272,146.278915796547],
+[302.971292485,-59.998524547,146.295941408154],
+[302.960590875,-59.997839251,146.313144126895],
+[302.950000021,-59.997080635,146.330521873889],
+[302.939523336,-59.996248961,146.348072505065],
+[302.929164270,-59.995344509,146.365793793895],
+[302.918926312,-59.994367583,146.383683410275],
+[302.908812983,-59.993318518,146.401738897364],
+[302.898827821,-59.992197693,146.419957650794],
+[302.888974347,-59.991005536,146.438336906907],
+[302.879256033,-59.989742536,146.456873746411],
+[302.869676262,-59.988409239,146.475565115785],
+[302.860238294,-59.987006245,146.494407862291],
+[302.850945259,-59.985534198,146.513398773440],
+[302.841800152,-59.983993775,146.532534611434],
+[302.832805847,-59.982385674,146.551812136950],
+[302.823965112,-59.980710610,146.571228121607],
+[302.815280626,-59.978969309,146.590779351782],
+[302.806754994,-59.977162503,146.610462627411],
+[302.798390753,-59.975290933,146.630274758897],
+[302.790190381,-59.973355344,146.650212564091],
+[302.782156301,-59.971356491,146.670272866247],
+[302.774290884,-59.969295130,146.690452493087],
+[302.766596458,-59.967172024,146.710748276532],
+[302.759075308,-59.964987940,146.731157052408],
+[302.751729683,-59.962743644,146.751675659272],
+[302.744561808,-59.960439908,146.772300935581],
+[302.737573887,-59.958077502,146.793029714662],
+[302.730768114,-59.955657198,146.813858817225],
+[302.724146680,-59.953179775,146.834785041519],
+[302.717711780,-59.950646014,146.855805151435],
+[302.711465613,-59.948056706,146.876915862892],
+[302.705410390,-59.945412659,146.898113828831],
+[302.699548326,-59.942714695,146.919395623142],
+[302.693881640,-59.939963664,146.940757724261],
+[302.688412536,-59.937160450,146.962196500026],
+[302.683143192,-59.934305973,146.983708196713],
+[302.678075724,-59.931401201,147.005288936162],
+[302.673212163,-59.928447150,147.026934724694],
+[302.668554422,-59.925444887,147.048641475077],
+[302.664104270,-59.922395519,147.070405038722],
+[302.659863324,-59.919300187,147.092221241608],
+[302.655833052,-59.916160056,147.114085916339],
+[302.652014780,-59.912976303,147.135994925014],
+[302.648409718,-59.909750111,147.157944171422],
+[302.645018968,-59.906482665,147.179929604409],
+[302.641843545,-59.903175147,147.201947215758],
+[302.638884386,-59.899828739,147.223993035820],
+[302.636142356,-59.896444618,147.246063129203],
+[302.633618254,-59.893023961,147.268153591751],
+[302.631312818,-59.889567940,147.290260549127],
+[302.629226724,-59.886077727,147.312380156661],
+[302.627360599,-59.882554485,147.334508599656],
+[302.625715021,-59.878999374,147.356642093020],
+[302.624290529,-59.875413547,147.378776878936],
+[302.623087637,-59.871798147,147.400909221422],
+[302.622106838,-59.868154314,147.423035397003],
+[302.621348621,-59.864483180,147.445151681533],
+[302.620813470,-59.860785880,147.467254334007],
+[302.620501867,-59.857063552,147.489339578978],
+[302.620414292,-59.853317345,147.511403589513],
+[302.620551212,-59.849548425,147.533442472489],
+[302.620913066,-59.845757983,147.555452257714],
+[302.621500248,-59.841947238,147.577428892006],
+[302.622313089,-59.838117442,147.599368239341],
+[302.623351828,-59.834269884,147.621266088102],
+[302.624616595,-59.830405885,147.643118166186],
+[302.626107386,-59.826526803,147.664920163587],
+[302.627824049,-59.822634020,147.686667760356],
+[302.629766285,-59.818728937,147.708356656063],
+[302.631933642,-59.814812965,147.729982596145],
+[302.634325534,-59.810887515,147.751541391427],
+[302.636941256,-59.806953992,147.773028929222],
+[302.639779999,-59.803013792,147.794441176771],
+[302.642840866,-59.799068297,147.815774179323],
+[302.646122884,-59.795118876,147.837024055553],
+[302.649625013,-59.791166883,147.858186992609],
+[302.653346147,-59.787213662,147.879259242232],
+[302.657285124,-59.783260539,147.900237118564],
+[302.661440728,-59.779308829,147.921116997538],
+[302.665811690,-59.775359831,147.941895317169],
+[302.670396701,-59.771414828,147.962568577563],
+[302.675194416,-59.767475085,147.983133339085],
+[302.680203471,-59.763541847,148.003586216913],
+[302.685422489,-59.759616345,148.023923870531],
+[302.690850098,-59.755699793,148.044142987612],
+[302.696484931,-59.751793395,148.064240263347],
+[302.702325634,-59.747898355,148.084212378083],
+[302.708370849,-59.744015882,148.104055977282],
+[302.714619203,-59.740147197,148.123767657721],
+[302.721069287,-59.736293544,148.143343962329],
+[302.727719628,-59.732456189,148.162781384050],
+[302.734568671,-59.728636420,148.182076377408],
+[302.741614756,-59.724835553,148.201225375770],
+[302.748856107,-59.721054921,148.220224812272],
+[302.756290818,-59.717295870,148.239071142725],
+[302.763916853,-59.713559759,148.257760868889],
+[302.771732043,-59.709847944,148.276290560409],
+[302.779734095,-59.706161777,148.294656873555],
+[302.787920603,-59.702502597,148.312856565188],
+[302.796289062,-59.698871726,148.330886501052],
+[302.804836885,-59.695270463,148.348743658572],
+[302.813561413,-59.691700083,148.366425125295],
+[302.822459929,-59.688161837,148.383928094690],
+[302.831529669,-59.684656951,148.401249861030],
+[302.840767824,-59.681186624,148.418387814765],
+[302.850171547,-59.677752034,148.435339439175],
+[302.859737959,-59.674354331,148.452102308507],
+[302.869464152,-59.670994641,148.468674087204],
+[302.879347195,-59.667674064,148.485052529250],
+[302.889384147,-59.664393669,148.501235476106],
+[302.899572061,-59.661154502,148.517220851263],
+[302.909908009,-59.657957577,148.533006649355],
+[302.920389082,-59.654803884,148.548590918451],
+[302.931012410,-59.651694398,148.563971736053],
+[302.941775153,-59.648630079,148.579147182111],
+[302.952674494,-59.645611892,148.594115314985],
+[302.963707616,-59.642640808,148.608874156948],
+[302.974871670,-59.639717817,148.623421693433],
+[302.986163745,-59.636843926,148.637755885918],
+[302.997580850,-59.634020160,148.651874694420],
+[303.009119890,-59.631247554,148.665776104020],
+[303.020777664,-59.628527149,148.679458150746],
+[303.032550865,-59.625859983,148.692918944156],
+[303.044436082,-59.623247088,148.706156685761],
+[303.056429809,-59.620689477,148.719169683442],
+[303.068528456,-59.618188148,148.731956362224],
+[303.080728358,-59.615744071,148.744515271641],
+[303.093025789,-59.613358189,148.756845089802],
+[303.105416974,-59.611031413,148.768944624288],
+[303.117898099,-59.608764624,148.780812810285],
+[303.130465328,-59.606558666,148.792448706656],
+[303.143114803,-59.604414350,148.803851490885]]}</script>
 </body>
 </html>
