@@ -37,6 +37,11 @@ body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; font
 .nav-row { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: baseline; gap: 8px; width: 100%; padding: 8px var(--gutter); font-size: var(--ui-size); }
 .nav-logo, #romaTime, .nav-actions { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .nav-actions { text-align: right; display: flex; justify-content: flex-end; align-items: baseline; gap: clamp(5px, .7vw, 11px); }
+.nav-logo { display: flex; align-items: center; gap: clamp(5px, .7vw, 11px); }
+.marquee-toggle { appearance: none; flex: none; align-self: center; display: inline-grid; place-items: center; width: 23px; height: 22px; margin-block: -3px; padding: 0; border: 1px solid currentColor; border-radius: 999px; color: inherit; background: transparent; cursor: pointer; }
+.marquee-toggle::before { content: ''; width: 6px; height: 7px; border-inline: 2px solid currentColor; }
+.marquee-toggle[data-paused="true"]::before { width: 0; height: 0; margin-left: 1px; border: 0; border-block: 4px solid transparent; border-left: 6px solid currentColor; }
+.marquee-toggle:focus-visible { outline: 1px dashed currentColor; outline-offset: 2px; }
 /* Three compact positions in one rounded switch. */
 .theme-switch { display: inline-flex; align-items: center; flex: none; gap: 1px; border: 1px solid currentColor; border-radius: 999px; padding: 1px; height: 22px; margin-block: -3px; align-self: center; }
 .theme-option { display: grid; place-items: center; position: relative; width: clamp(17px, 1.55vw, 23px); height: 18px; border-radius: 999px; cursor: pointer; }

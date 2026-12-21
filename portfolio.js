@@ -21,8 +21,24 @@
   let motionEnabled = false;
   function refreshMotion() {
     motionEnabled = projectPreview || !reduce.matches;
-    document.documentElement.classList.toggle('motion-enabled', motionEnabled);
+
   }
+  let marqueePaused = false;
+  try { marqueePaused = localStorage.getItem('portfolio-marquee-paused') === 'true'; } catch {}
+  const marqueeToggle = document.querySelector('.marquee-toggle');
+  function refreshMarqueeToggle() {
+    const action = marqueePaused ? 'Resume scrolling titles' : 'Pause scrolling titles';
+    marqueeToggle.setAttribute('aria-label', action);
+    marqueeToggle.title = action;
+    marqueeToggle.dataset.paused = String(marqueePaused);
+  }
+  marqueeToggle.addEventListener('click', () => {
+    marqueePaused = !marqueePaused;
+    refreshMarqueeToggle();
+    try { localStorage.setItem('portfolio-marquee-paused', String(marqueePaused)); } catch {}
+  });
+  document.documentElement.classList.add('motion-enabled');
+  refreshMarqueeToggle();
   refreshMotion();
   reduce.addEventListener('change', refreshMotion);
   const tracks = Array.from(document.querySelectorAll('.marquee-track'), el => ({el,offset:0,loop:0,drag:null,suppress:false,visible:true}));
@@ -42,7 +58,7 @@
   let last=0;
   function animate(now) {
     const delta=last?Math.min((now-last)/1000,.05):0; last=now;
-    if(motionEnabled && !document.hidden) for(const item of tracks) {
+    if(!marqueePaused && !document.hidden) for(const item of tracks) {
       if(item.visible && !item.drag && !item.labHover && !item.labFocus){ item.offset-=30*delta; apply(item); }
     }
     requestAnimationFrame(animate);
@@ -76,7 +92,7 @@
     const resize = new ResizeObserver(() => { measure(item); apply(item); });
     resize.observe(el);
     el.addEventListener('pointerdown', e => {
-      if(e.button!==0 || !motionEnabled) return;
+      if(e.button!==0) return;
       item.suppress=false;
       if(e.target.closest('.quantum-tool-link')) return;
       item.drag={x:e.clientX,offset:item.offset,id:e.pointerId,moved:false};

@@ -12,12 +12,12 @@
       if (theme === 'grey' || theme === 'dark') document.documentElement.dataset.theme = theme;
     } catch {}
   </script>
-  <link rel="stylesheet" href="./style.css">
-  <script defer src="./portfolio.js"></script>
+  <link rel="stylesheet" href="./style.css?v=marquee-1">
+  <script defer src="./portfolio.js?v=marquee-1"></script>
 </head>
 <body>
   <header class="top-nav"><div class="nav-row">
-    <span class="nav-text nav-logo">Matteo Batocchi</span>
+    <span class="nav-text nav-logo"><span>Matteo Batocchi</span><button class="marquee-toggle" type="button" aria-label="Pause scrolling titles"></button></span>
     <span class="nav-text" id="romaTime"></span>
     <span class="nav-text nav-actions"><a class="cv-download" href="./cv/matteo-batocchi-cv.pdf" download="Matteo-Batocchi-CV.pdf" aria-label="Download CV (PDF)">CV <span aria-hidden="true">↓</span></a><span class="theme-switch" role="radiogroup" aria-label="Color theme"><label class="theme-option" title="White"><input class="sr-only" type="radio" name="theme" value="light" aria-label="White" checked><span class="theme-swatch" aria-hidden="true"></span></label><label class="theme-option" title="Grey"><input class="sr-only" type="radio" name="theme" value="grey" aria-label="Grey"><span class="theme-swatch" aria-hidden="true"></span></label><label class="theme-option" title="Black"><input class="sr-only" type="radio" name="theme" value="dark" aria-label="Black"><span class="theme-swatch" aria-hidden="true"></span></label></span></span>
   </div></header>
